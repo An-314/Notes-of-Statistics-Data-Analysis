@@ -30,8 +30,8 @@
 <circle cx="610" cy="130" r="22" fill="#f5e7dd" stroke="#a85a29" stroke-width="1.7"/>
 <text x="53" y="71" font-family="serif" font-size="18" text-anchor="middle" fill="#222">x1</text>
 <text x="53" y="141" font-family="serif" font-size="18" text-anchor="middle" fill="#222">x2</text>
-<text x="53" y="211" font-family="serif" font-size="18" text-anchor="middle" fill="#222">xn</text>
-<text x="665" y="136" font-family="serif" font-size="18" text-anchor="middle" fill="#222">t(x)</text>
+<text x="53" y="211" font-family="serif" font-size="18" text-anchor="middle" fill="#222">xd</text>
+<text x="665" y="136" font-family="serif" font-size="18" text-anchor="middle" fill="#222">tNN(x)</text>
 <text x="100" y="257" font-family="serif" font-size="18" text-anchor="middle" fill="#222">Inputs</text>
 <text x="350" y="257" font-family="serif" font-size="18" text-anchor="middle" fill="#222">Hidden layer</text>
 <text x="610" y="257" font-family="serif" font-size="18" text-anchor="middle" fill="#222">Output</text>
