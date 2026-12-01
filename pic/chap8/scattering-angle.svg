@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="250" viewBox="0 0 620 250">
+  <defs>
+    <marker id="beam-arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8.8" refY="5" orient="auto-start-reverse">
+      <path fill="#25374a" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="muon-arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8.8" refY="5" orient="auto-start-reverse">
+      <path fill="#a44539" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke-width="3.2" stroke-linecap="round">
+    <path d="M55 125H224" stroke="#25374a" marker-end="url(#beam-arrow)"/>
+    <path d="M565 125H396" stroke="#25374a" marker-end="url(#beam-arrow)"/>
+    <path d="M214 125H406" stroke="#718196" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M310 125L438 40" stroke="#a44539" marker-end="url(#muon-arrow)"/>
+    <path d="M310 125L182 210" stroke="#a44539" marker-end="url(#muon-arrow)"/>
+    <path d="M375 125A65 65 0 0 0 364.2 89.1" stroke="#25374a" stroke-width="2.2"/>
+  </g>
+  <circle cx="310" cy="125" r="5.6" fill="#25374a"/>
+  <g font-family="DejaVu Sans" font-size="34" text-anchor="middle">
+    <text fill="#25374a" x="72" y="105">e⁻</text>
+    <text fill="#25374a" x="548" y="105">e⁺</text>
+    <text fill="#a44539" x="467" y="49">μ⁻</text>
+    <text fill="#a44539" x="153" y="211">μ⁺</text>
+    <text fill="#25374a" x="404" y="102">ϑ</text>
+  </g>
+</svg>

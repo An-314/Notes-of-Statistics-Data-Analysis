@@ -18,3 +18,15 @@
 #include "chap2.typ"
 
 #include "chap3.typ"
+
+#include "chap4.typ"
+
+#include "chap5.typ"
+
+#include "chap6.typ"
+
+#include "chap7.typ"
+
+#include "chap8.typ"
+
+#include "chap9.typ"
