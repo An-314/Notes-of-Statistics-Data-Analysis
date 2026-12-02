@@ -2,7 +2,7 @@
 
 #pagebreak(weak: true)
 // #show heading: it => block(sticky: true, it)
-// #show figure: set block(breakable: false)
+#show figure: set block(breakable: true)
 // #show raw.where(block: true): it => block(
 //   breakable: it.text.split("\n").len() > 25, it)
 
