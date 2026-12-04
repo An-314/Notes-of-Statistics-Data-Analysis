@@ -714,16 +714,24 @@ void GPSPrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 ```
 
 这里`halfx`和`halfy`是半长，因而正方形的尺寸为$4 "cm" times 4 "cm"$，中心位于$(1,2,1) "cm"$。默认平面平行于$x y$平面，所生成位置满足
-$ x in [-1,3] "cm", quad y in [0,4] "cm", quad z=1 "cm" $
+$
+  x in [-1,3] "cm", quad y in [0,4] "cm", quad z=1 "cm"
+$
 
-线性能谱在给定区间内满足$dif N / dif E$随能量线性变化。对于上面梯度和截距均取1的宏，以内部MeV数值$u=E/(1 "MeV")$表示能量，可写成归一化分布
-$ p(u) = (1+u)/56, quad 2<=u<=10. $
+线性能谱在给定区间内满足$(dif N )/ (dif E)$随能量线性变化。对于上面梯度和截距均取1的宏，以内部MeV数值$u=E/(1 "MeV")$表示能量，可写成归一化分布
+$
+  p(u) = (1+u)/56, quad 2<=u<=10
+$
 因此高能端的粒子更多。这里用无量纲的$u$表达命令中数值的约定。
 
 余弦角分布是相对于源方向的单位立体角分布。令$theta_s$为动量与源的默认$-z$方向之间的夹角，则在所取半空间中
-$ (dif N)/(dif Omega) prop cos theta_s, quad 0<=theta_s<=pi/2. $
+$
+  (dif N)/(dif Omega) prop cos theta_s, quad 0<=theta_s<=pi/2
+$
 计入立体角元$dif Omega=sin theta_s dif theta_s dif phi$，归一化后的极角密度为
-$ p(theta_s) = 2 sin theta_s cos theta_s. $
+$
+  p(theta_s) = 2 sin theta_s cos theta_s
+$
 GPS默认角度约定中，零极角指向局部$-z$。下图使用相对源方向的极角$theta_s$，所以$cos theta_s$落在$[0,1]$。若换成相对$+z$的极角$theta_z$，则有$cos theta_z=-cos theta_s$，相应方向余弦落在$[-1,0]$。改变源或角度坐标轴旋转时，应同时检查相应的角度定义。#link("https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/GettingStarted/generalParticleSource.html")[GPS位置、角度与能谱配置]
 
 #figure(
