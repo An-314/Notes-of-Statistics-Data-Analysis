@@ -1,10 +1,7 @@
 #import "@preview/scripst:1.1.2": *
 
 #pagebreak(weak: true)
-#show heading: it => block(sticky: true, it)
-#show figure: set block(breakable: false)
-#show raw.where(block: true): it => block(
-  breakable: it.text.split("\n").len() > 45, it)
+#show figure: set block(breakable: true)
 
 = 基于ROOT的拟合
 
@@ -13,7 +10,10 @@
 
 把测量结果与模型放在一起，需要展示数据、估计模型参数，并量化数据与模型的一致性。参数估计包含点估计及不确定性的估计。最小二乘法和极大似然法都可以借助 ROOT 实现。
 
-#figure(image("pic/chap10-lab/physics-fits.png", width: 96%), caption: [一维不变质量拟合与多维质量分布示例。对应 #link("https://doi.org/10.1103/PhysRevLett.128.162001")[PRL *128*, 162001 (2022)] 和 #link("https://doi.org/10.1103/PhysRevLett.131.071901")[PRL *131*, 071901 (2023)]。])
+#figure(
+  image("pic/chap10-lab/physics-fits.png", width: 96%),
+  caption: [一维不变质量拟合与多维质量分布示例。对应 #link("https://doi.org/10.1103/PhysRevLett.128.162001")[PRL *128*, 162001 (2022)] 和 #link("https://doi.org/10.1103/PhysRevLett.131.071901")[PRL *131*, 071901 (2023)]。],
+)
 
 本章先介绍分箱直方图拟合及不分箱扩展极大似然，再讨论 `TMinuit` 和 `ROOT::Math::Minimizer`。RooFit 将 PDF、参数和数据组织为可组合的对象，便于进行联合拟合、轮廓似然扫描及玩具样本检验。
 
@@ -25,14 +25,18 @@
 设第 $i$ 个 bin 的范围为 $[a_i,b_i]$，观测事例数为 $n_i$，$f(x;theta)$ 在拟合区间内归一化。若期望总事例数为 $N$，则事件密度 $y(x)=N f(x;theta)$，每个 bin 的期望计数为
 $
   nu_i = N integral_(a_i)^(b_i) f(x;theta) dif x
-      approx N (b_i-a_i) f(x_i;theta).
+  approx N (b_i-a_i) f(x_i;theta)
 $
 $x_i$ 是 bin 中心。中心近似需要 PDF 在该 bin 内变化缓慢。`TH1::Fit()` 比较的是函数预测的 bin 内容与观测 bin 内容，给函数配参数时需要统一两者的单位。
 
 默认采用带观测误差的卡方拟合
-$ chi^2 = sum_i ((n_i-nu_i)/e_i)^2, quad e_i = "GetBinError"(i). $
+$
+  chi^2 = sum_i ((n_i-nu_i)/e_i)^2, quad e_i = "GetBinError"(i)
+$
 未加权计数直方图默认 $e_i=sqrt(n_i)$。误差为零的 bin 在默认卡方拟合中被排除。加 `L` 选项可对每个未加权计数 bin 使用泊松概率进行似然拟合，目标函数等价于
-$ -2 ln cal(L) = -2 sum_i ln "Poisson"(n_i;nu_i). $
+$
+  -2 ln cal(L) = -2 sum_i ln "Poisson"(n_i;nu_i)
+$
 有观测空 bin 时仍有泊松因子 $exp(-nu_i)$。每个 bin 只有少量事例时，泊松形式能直接保留计数模型。
 
 === FitPanel 与拟合显示
@@ -118,20 +122,29 @@ $
 极大似然估计是使 $cal(L)$ 取全局极大的参数，也可通过最小化 NLL 求得。每个事例的观测值分别进入似然。对于单次直接计算，求和工作量随样本大小近似线性增加。
 
 设实际拟合区间为 $[x_"min",x_"max"]$。如果形状函数是 $F(x;theta)$，用于入选事例的 PDF 为
-$ f(x;theta) = (F(x;theta)) / (integral_(x_"min")^(x_"max") F(u;theta) dif u). $
+$
+  f(x;theta) = (F(x;theta)) / (integral_(x_"min")^(x_"max") F(u;theta) dif u)
+$
 积分通常随参数变化，须在改变参数后重新计算。
 
 以 $tau=1$ 的指数衰变为例，只保留 $0 <= t < 5$ 内的事例。全区间的 PDF 是 $exp(-t/tau)/tau$，条件在这个观测区间内的 PDF 是
-$ f(t;tau) = exp(-t/tau)/(tau (1-exp(-5/tau))). $
+$
+  f(t;tau) = exp(-t/tau)/(tau (1-exp(-5/tau)))
+$
 若仍用前一个 PDF，极大似然估计就是截断样本的均值。其期望为 $tau - 5/(exp(5/tau)-1)$，比真值小，因此趋势上会低估 $tau$。
 
-#figure(image("pic/chap10-lab/truncated-lifetime.png", width: 100%), caption: [截断指数分布与两种归一化下的 pull。使用全区间 PDF 时，pull 的中心出现负偏移。])
+#figure(
+  image("pic/chap10-lab/truncated-lifetime.png", width: 100%),
+  caption: [截断指数分布与两种归一化下的 pull。使用全区间 PDF 时，pull 的中心出现负偏移。],
+)
 
 === 两类事例的比例
 
 // 第17页。
 若两个过程的密度 $p_1(x)$ 和 $p_2(x)$ 都在同一拟合区间内归一化，则混合分布为
-$ f(x;f_1) = f_1 p_1(x) + (1-f_1)p_2(x), quad 0 <= f_1 <= 1. $
+$
+  f(x;f_1) = f_1 p_1(x) + (1-f_1)p_2(x), quad 0 <= f_1 <= 1
+$
 归一化要求两个系数之和为 1，因此只需拟合一个比例。若还要估计绝对产额，则需在似然中纳入样本计数的信息。
 
 === 扩展极大似然
@@ -140,11 +153,11 @@ $ f(x;f_1) = f_1 p_1(x) + (1-f_1)p_2(x), quad 0 <= f_1 <= 1. $
 记信号与本底的期望产额为 $N_s$、$N_b$，总期望为 $nu=N_s+N_b$。将总观测数 $N$ 的泊松概率乘以由归一化密度构造的形状似然，得到
 $
   cal(L)(bold(x);nu,theta) =
-    (exp(-nu) nu^N)/(N!) product_(i=1)^N f(x_i;theta).
+  (exp(-nu) nu^N)/(N!) product_(i=1)^N f(x_i;theta)
 $
 用 $nu f(x;theta)=N_s p_s(x)+N_b p_b(x)$ 展开，并略去只依赖数据的常数 $ln(N!)$，有
 $
-  "NLL" = N_s+N_b - sum_(i=1)^N ln[N_s p_s(x_i)+N_b p_b(x_i)].
+  "NLL" = N_s+N_b - sum_(i=1)^N ln[N_s p_s (x_i)+N_b p_b (x_i)]
 $
 若总产额可自由变化，无约束项或额外参数关系，固定形状与组分比例时有 $(partial ln cal(L))/(partial nu) = N/nu-1$，故 $hat(nu)=N$。拟合产额是观测区间内的期望数，向其他区间外推需要相应的接受比例。
 
@@ -270,7 +283,9 @@ std::unique_ptr<ROOT::Math::Minimizer> minimizer(
 RooFit 最初由 Wouter Verkerke 与 David Kirkby 为 BaBar 开发，后来成为粒子物理分析中广泛使用的 ROOT 工具包。多个信号、本底、参数关系和样本可以分别写成对象，再组成联合模型。RooFit 可以做不分箱极大似然拟合，将数据、总模型和组分叠加绘图，并从模型生成玩具蒙特卡罗样本。#link("https://root.cern/manual/roofit/")[RooFit 手册]
 
 对每个允许的参数 $theta$，概率密度 $p(bold(x);theta)$ 在支持域上非负，且满足
-$ integral_Omega p(bold(x);theta) dif bold(x) = 1. $
+$
+  integral_Omega p(bold(x);theta) dif bold(x) = 1
+$
 $bold(x)$ 是被测的可观测量，$theta$ 是决定模型形状的参数。模型可以有多个可观测量，归一化时同时对相应维数积分。在 RooFit 中，PDF 的归一化依赖所选可观测量集合和区间。定义拟合区间或改变系数的参考范围时，应确认产额对应的区域。
 
 #figure(image("pic/chap10-lab/roofit-pdf.png", width: 77%), caption: [一维 PDF 与二维联合 PDF 在各自的支持域上归一化。])
@@ -385,7 +400,10 @@ void runArgusModel()
 // 第39–40页。
 LHCb 在 $B^plus.minus arrow K^plus.minus K^+ K^-$ 衰变中测量了直接 CP 破坏。2011年样本和2011–2012年合并样本对应两项测量。#link("https://arxiv.org/abs/1306.1246")[PRL *111*, 101801 (2013)]、#link("https://arxiv.org/abs/1408.5373")[PRD *90*, 112004 (2014)]
 
-#figure(image("pic/chap10-lab/lhcb-mass-fits.png", width: 83%), caption: [实验质量谱的两个电荷样本。原分析分别描述信号、组合本底和其他衰变贡献。])
+#figure(
+  image("pic/chap10-lab/lhcb-mass-fits.png", width: 83%),
+  caption: [实验质量谱的两个电荷样本。原分析分别描述信号、组合本底和其他衰变贡献。],
+)
 
 教学模型只取高斯信号和指数型组合本底。第一组参数用来展示形状，取 $N_"sig"=100000$、$mu=5280 "MeV"$、$sigma=15 "MeV"$、$N_"bkg"=40000$ 和指数斜率 $a=-0.004 "MeV"^(-1)$。
 
@@ -467,13 +485,18 @@ canvas.SaveAs("example_fit.pdf");
 
 先绘制数据以确定模型曲线使用的归一化。可以在模型及组分之后再次绘制数据点，让它们出现在图层上方。这里的50个 bin 只用于绘图。
 
-#figure(image("pic/chap10-lab/toy-single-fit.png", width: 79%), caption: [单个电荷样本的玩具拟合。数据、总模型、信号和本底使用不同符号和线型。])
+#figure(
+  image("pic/chap10-lab/toy-single-fit.png", width: 79%),
+  caption: [单个电荷样本的玩具拟合。数据、总模型、信号和本底使用不同符号和线型。],
+)
 
 === 两个电荷样本的联合拟合
 
 // 第47–50页。
 以 $N_-$、$N_+$ 表示两种电荷的信号产额，定义玩具模型中的不对称参数
-$ A_"CP" = (N_--N_+)/(N_-+N_+), quad N_+ = N_- (1-A_"CP")/(1+A_"CP"). $
+$
+  A_"CP" = (N_--N_+)/(N_-+N_+), quad N_+ = N_- (1-A_"CP")/(1+A_"CP")
+$
 若 $N_-=100000$ 且 $A_"CP"=-0.06$，则 $N_+ approx 112766$。真实数据中，由计数直接得到的是原始不对称，解释为物理 CP 不对称还要考虑探测、产生等效应。
 
 这组代码接续单样本示例，并使用 `RooFormulaVar.h`、`RooAddition.h`、`RooMinimizer.h` 及 `TFile.h` 中的接口。为 $B^+$ 候选质量定义另一个可观测量。两种电荷的高斯均值和宽度、本底斜率设为同一组参数，而本底产额各自浮动。用公式变量令 $N_+$ 随 $N_-$ 与 $A_"CP"$ 改变。
@@ -550,7 +573,10 @@ fitresult->Write("nll");
 
 原示例得到 $A_"CP" = -0.059551$，MINOS 的下、上误差分别为 $-0.00220$ 和 $+0.00230$。图中的 $B^+$ 样本信号峰更高，与负的不对称符号相符。质量谱的组分分解与最小化诊断应同时检查。#link("https://root.cern.ch/doc/master/classRooMinimizer.html")[RooMinimizer]
 
-#figure(image("pic/chap10-lab/toy-cp-fit.png", width: 93%), caption: [两种电荷的玩具样本联合拟合。两图使用共同的质量峰形状参数。])
+#figure(
+  image("pic/chap10-lab/toy-cp-fit.png", width: 93%),
+  caption: [两种电荷的玩具样本联合拟合。两图使用共同的质量峰形状参数。],
+)
 
 == 轮廓似然与玩具样本
 
@@ -561,7 +587,7 @@ fitresult->Write("nll");
 $
   lambda(p) = (cal(L)(p,hat(hat(q))(p)))/(cal(L)(hat(p),hat(q))),
   quad
-  Q(p) = (cal(L)(p,hat(q)))/(cal(L)(hat(p),hat(q))).
+  Q(p) = (cal(L)(p,hat(q)))/(cal(L)(hat(p),hat(q)))
 $
 固定 $p$ 时，调整 $q$ 可以增加似然，因此 $Q(p) <= lambda(p)$ 且 $-ln Q(p) >= -ln lambda(p)$。当参数相关时，把 $q$ 固定在全局解可能使曲线偏陡，所得误差偏小。RooFit 可以用 `createProfile()` 让其余参数在每个点重新优化。
 
@@ -575,11 +601,14 @@ profile->plotOn(scanFrame.get(), RooFit::ShiftToZero(),
 scanFrame->Draw();
 ```
 
-#figure(image("pic/chap10-lab/profile-compare.png", width: 79%), caption: [蓝色为固定其余参数得到的 NLL 差，红色为逐点重新优化得到的轮廓 NLL 差。])
+#figure(
+  image("pic/chap10-lab/profile-compare.png", width: 79%),
+  caption: [蓝色为固定其余参数得到的 NLL 差，红色为逐点重新优化得到的轮廓 NLL 差。],
+)
 
 也可先记录全局最小 NLL，在各扫描点固定 $p$ 并对其余参数重复运行 MIGRAD。比较时必须保留因子 2
 $
-  -2 ln lambda(p) = 2 ["NLL"_"profile"(p)-"NLL"_"min"].
+  -2 ln lambda(p) = 2 ["NLL"_"profile" (p)-"NLL"_"min"]
 $
 在单参数及常规渐近条件下，该曲线跨过 $1,4,9$ 的位置近似给出 $1 sigma,2 sigma,3 sigma$ 的区间边界。例如以最优 $A_"CP"$ 为中心，在左右各取10个点，距离最远为 $0.008$，每点重拟合。用 `TGraph`（`TGraph.h`）画 $2 Delta "NLL"$ 后从交点读取区间。
 
@@ -610,7 +639,10 @@ acp.setConstant(wasConstant);
 
 扫描应覆盖两侧交点并检查各点收敛。若用于检验指定的 $p_0$，统计量取该点的 $-2 ln lambda(p_0)$。小样本、参数边界或缺乏可识别性时，显著性与区间覆盖率需要按具体模型验证。
 
-#figure(image("pic/chap10-lab/profile-scan.png", width: 77%), caption: [手动扫描 $A_"CP"$ 得到的轮廓似然曲线以及 $1,4,9$ 三条水平线。])
+#figure(
+  image("pic/chap10-lab/profile-scan.png", width: 77%),
+  caption: [手动扫描 $A_"CP"$ 得到的轮廓似然曲线以及 $1,4,9$ 三条水平线。],
+)
 
 === 玩具数据集与 pull
 
@@ -660,7 +692,9 @@ for (int i = 0; i < nToys; ++i) {
 `IntegrateBins(0.)` 在适用的分箱拟合上启用默认精度的 bin 积分。`Offset(true)` 用偏移改善数值计算。代码示意1000次循环，图示结果来自10000个玩具样本。应同时统计失败的拟合次数，避免仅由通过筛选的子样本判断整套程序的可靠性。
 
 第 $i$ 个玩具样本的 pull 定义为
-$ "Pull"_i = (hat(A)_( "CP",i ) - A_"CP"^"true") / hat(sigma)_(A,i). $
+$
+  "Pull"_i = (hat(A)_( "CP",i ) - A_"CP"^"true") / hat(sigma)_(A,i)
+$
 在大样本的常规近似下，如果估计无明显偏差、误差标定合理，pull 应近似服从标准正态。其均值反映偏差，宽度反映估计误差与重复实验散布的比例。图中的高斯拟合中心为 $-0.0055 plus.minus 0.0101$，宽度为 $1.0097 plus.minus 0.0071$。
 
 #figure(image("pic/chap10-lab/pull-acp.png", width: 78%), caption: [10000次玩具拟合示例的 $A_"CP"$ pull 分布。])
@@ -682,11 +716,15 @@ std::unique_ptr<RooAbsPdf> hessePdf{
 
 后一句的 `frac`、`mean` 和 `sigma` 应为该拟合中参与协方差估计的参数。该 PDF 可表示局部误差椭球。
 
-#figure(grid(
-  columns: (1fr, 1fr), gutter: 1em,
-  align(center, image("pic/chap10-lab/correlation.png", width: 87%)),
-  align(center, image("pic/chap10-lab/hesse-ellipsoid.png", width: 87%)),
-), caption: [拟合参数的相关系数矩阵及多元高斯误差椭球。])
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    gutter: 1em,
+    align(center, image("pic/chap10-lab/correlation.png", width: 87%)),
+    align(center, image("pic/chap10-lab/hesse-ellipsoid.png", width: 87%)),
+  ),
+  caption: [拟合参数的相关系数矩阵及多元高斯误差椭球。],
+)
 
 对拟合模型的投影或任意函数 $g(theta)$，用参数协方差矩阵 $V$ 做线性传播
 $
@@ -702,7 +740,10 @@ model.plotOn(frame, VisualizeError(*fitresult, RooArgSet(fsig)));
 
 第一种用法考虑拟合结果中的浮动参数，第二种只传播所选参数的误差，此处假设 `fsig` 是信号比例。用 `getPropagatedError(*fitresult)` 可计算实函数在当前点的传播误差。#link("https://root.cern.ch/doc/master/classRooAbsReal.html")[RooAbsReal 误差传播]、#link("https://root.cern.ch/doc/master/classRooFitResult.html")[RooFitResult]
 
-#figure(image("pic/chap10-lab/projection-errors.png", width: 80%), caption: [传播全部参数或参数子集的误差后所得的模型投影误差带。])
+#figure(
+  image("pic/chap10-lab/projection-errors.png", width: 80%),
+  caption: [传播全部参数或参数子集的误差后所得的模型投影误差带。],
+)
 
 === 从 TTree 导入数据
 
@@ -826,7 +867,10 @@ hpx->Fit(&fitFcn, "R");
 
 这里的 `hpx` 指向实际的共振谱直方图，函数范围是0到3。参数编号从0开始，编号4固定为峰宽0.2，编号5的峰位置限制在 $[0.6,1.4]$。课堂的 `ex2.C` 以这类模型为例。绘图时可用 `TLegend` 标识数据、本底、共振组分和总拟合曲线。#link("https://root.cern.ch/doc/master/FittingDemo_8C.html")[ROOT FittingDemo.C]
 
-#figure(image("pic/chap10-lab/resonance-fit.png", width: 76%), caption: [Lorentz 共振峰与二次本底拟合的分解图。图示保留了原示例的参数配置。])
+#figure(
+  image("pic/chap10-lab/resonance-fit.png", width: 76%),
+  caption: [Lorentz 共振峰与二次本底拟合的分解图。图示保留了原示例的参数配置。],
+)
 
 === 从质量谱估计信号数与本底数
 
@@ -840,7 +884,7 @@ hpx->Fit(&fitFcn, "R");
 设 $x_1=5180$、$x_2=5380$。区间内的高斯归一化因子为
 $
   Z_s = [op("erf")((x_2-mu)/(sqrt(2) sigma)) -
-         op("erf")((x_1-mu)/(sqrt(2) sigma))]/2.
+    op("erf")((x_1-mu)/(sqrt(2) sigma))]/2
 $
 因此 $p_s(x)=exp(-(x-mu)^2/(2 sigma^2))/(sqrt(2 pi) sigma Z_s)$。误差函数可用 `TMath::Erf()`。本底可用平移后的形状 $exp(-b(x-x_1))$ 计算，令 $Delta x=x_2-x_1$，则
 $
@@ -848,14 +892,14 @@ $
     (1-exp(-b Delta x))/b & "若" b != 0,
     Delta x & "若" b = 0,
   ), quad
-  p_b(x)=exp(-b(x-x_1))/Z_b.
+  p_b(x)=exp(-b(x-x_1))/Z_b
 $
 $b$ 近零时可使用 `-std::expm1(-b * deltaX) / b` 计算第一支。两种 PDF 均在拟合区间内归一化。
 
 泊松总计数因子乘上两个组分混合的形状似然后，有
 $
   cal(L) = exp(-(S+B)) (S+B)^N/N!
-    product_(i=1)^N (S p_s(x_i) + B p_b(x_i))/(S+B).
+  product_(i=1)^N (S p_s(x_i) + B p_b(x_i))/(S+B)
 $
 因此可以最小化
 $ "NLL" = S+B - sum_(i=1)^N ln [S p_s(x_i)+B p_b(x_i)]. $
