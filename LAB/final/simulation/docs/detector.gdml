@@ -1,0 +1,1844 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+
+  <define/>
+
+  <materials>
+    <isotope N="204" Z="82" name="Pb2040x564b89173c00">
+      <atom unit="g/mole" value="203.973"/>
+    </isotope>
+    <isotope N="206" Z="82" name="Pb2060x564b89174080">
+      <atom unit="g/mole" value="205.974"/>
+    </isotope>
+    <isotope N="207" Z="82" name="Pb2070x564b891740d0">
+      <atom unit="g/mole" value="206.976"/>
+    </isotope>
+    <isotope N="208" Z="82" name="Pb2080x564b89174120">
+      <atom unit="g/mole" value="207.977"/>
+    </isotope>
+    <element name="Pb0x564b89174170">
+      <fraction n="0.014" ref="Pb2040x564b89173c00"/>
+      <fraction n="0.241" ref="Pb2060x564b89174080"/>
+      <fraction n="0.221" ref="Pb2070x564b891740d0"/>
+      <fraction n="0.524" ref="Pb2080x564b89174120"/>
+    </element>
+    <material name="G4_Pb0x564b89173ec0" state="solid">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="823"/>
+      <D unit="g/cm3" value="11.35"/>
+      <fraction n="1" ref="Pb0x564b89174170"/>
+    </material>
+    <isotope N="12" Z="6" name="C120x564b891612e0">
+      <atom unit="g/mole" value="12"/>
+    </isotope>
+    <isotope N="13" Z="6" name="C130x564b891735a0">
+      <atom unit="g/mole" value="13.0034"/>
+    </isotope>
+    <element name="C0x564b89172250">
+      <fraction n="0.9893" ref="C120x564b891612e0"/>
+      <fraction n="0.0107" ref="C130x564b891735a0"/>
+    </element>
+    <isotope N="1" Z="1" name="H10x564b89160b00">
+      <atom unit="g/mole" value="1.00782503081372"/>
+    </isotope>
+    <isotope N="2" Z="1" name="H20x564b89160f10">
+      <atom unit="g/mole" value="2.01410199966617"/>
+    </isotope>
+    <element name="H0x564b89160f80">
+      <fraction n="0.999885" ref="H10x564b89160b00"/>
+      <fraction n="0.000115" ref="H20x564b89160f10"/>
+    </element>
+    <material name="G4_POLYSTYRENE0x564b89173430" state="solid">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="68.7"/>
+      <D unit="g/cm3" value="1.06"/>
+      <fraction n="0.922577329294378" ref="C0x564b89172250"/>
+      <fraction n="0.0774226707056217" ref="H0x564b89160f80"/>
+    </material>
+    <material name="G4_Galactic0x564b89160d90" state="gas">
+      <T unit="K" value="2.73"/>
+      <P unit="pascal" value="3e-18"/>
+      <MEE unit="eV" value="21.8"/>
+      <D unit="g/cm3" value="1e-25"/>
+      <fraction n="1" ref="H0x564b89160f80"/>
+    </material>
+  </materials>
+
+  <solids>
+    <box lunit="mm" name="Converter0x564b891720c0" x="404" y="404" z="15"/>
+    <box lunit="mm" name="SPD0x564b89172450" x="40.4" y="40.4" z="15"/>
+    <box lunit="mm" name="PS0x564b89171e70" x="40.4" y="40.4" z="15"/>
+    <box lunit="mm" name="Absorber0x564b89183b90" x="40.4" y="40.4" z="2"/>
+    <box lunit="mm" name="EcalScint0x564b89183e00" x="40.4" y="40.4" z="4"/>
+    <box lunit="mm" name="Tower0x564b89183900" x="40.4" y="40.4" z="396"/>
+    <box lunit="mm" name="World0x564b89174ab0" x="2000" y="2000" z="12467"/>
+  </solids>
+
+  <structure>
+    <volume name="Converter0x564b891836a0">
+      <materialref ref="G4_Pb0x564b89173ec0"/>
+      <solidref ref="Converter0x564b891720c0"/>
+    </volume>
+    <volume name="SPD0x564b89173840">
+      <materialref ref="G4_POLYSTYRENE0x564b89173430"/>
+      <solidref ref="SPD0x564b89172450"/>
+    </volume>
+    <volume name="PS0x564b89171f50">
+      <materialref ref="G4_POLYSTYRENE0x564b89173430"/>
+      <solidref ref="PS0x564b89171e70"/>
+    </volume>
+    <volume name="Absorber0x564b89183c70">
+      <materialref ref="G4_Pb0x564b89173ec0"/>
+      <solidref ref="Absorber0x564b89183b90"/>
+    </volume>
+    <volume name="EcalScint0x564b89183ee0">
+      <materialref ref="G4_POLYSTYRENE0x564b89173430"/>
+      <solidref ref="EcalScint0x564b89183e00"/>
+    </volume>
+    <volume name="Tower0x564b89183a00">
+      <materialref ref="G4_Galactic0x564b89160d90"/>
+      <solidref ref="Tower0x564b89183900"/>
+      <physvol name="Absorber0x564b89184070">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184070_pos" unit="mm" x="0" y="0" z="-197"/>
+      </physvol>
+      <physvol name="EcalScint0x564b89184180">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184180_pos" unit="mm" x="0" y="0" z="-194"/>
+      </physvol>
+      <physvol copynumber="1" name="Absorber0x564b891842b0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891842b0_pos" unit="mm" x="0" y="0" z="-191"/>
+      </physvol>
+      <physvol copynumber="1" name="EcalScint0x564b89184370">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184370_pos" unit="mm" x="0" y="0" z="-188"/>
+      </physvol>
+      <physvol copynumber="2" name="Absorber0x564b89184400">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184400_pos" unit="mm" x="0" y="0" z="-185"/>
+      </physvol>
+      <physvol copynumber="2" name="EcalScint0x564b891844c0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891844c0_pos" unit="mm" x="0" y="0" z="-182"/>
+      </physvol>
+      <physvol copynumber="3" name="Absorber0x564b89184550">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184550_pos" unit="mm" x="0" y="0" z="-179"/>
+      </physvol>
+      <physvol copynumber="3" name="EcalScint0x564b891845e0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891845e0_pos" unit="mm" x="0" y="0" z="-176"/>
+      </physvol>
+      <physvol copynumber="4" name="Absorber0x564b89184670">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184670_pos" unit="mm" x="0" y="0" z="-173"/>
+      </physvol>
+      <physvol copynumber="4" name="EcalScint0x564b89184750">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184750_pos" unit="mm" x="0" y="0" z="-170"/>
+      </physvol>
+      <physvol copynumber="5" name="Absorber0x564b891847b0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891847b0_pos" unit="mm" x="0" y="0" z="-167"/>
+      </physvol>
+      <physvol copynumber="5" name="EcalScint0x564b89184810">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184810_pos" unit="mm" x="0" y="0" z="-164"/>
+      </physvol>
+      <physvol copynumber="6" name="Absorber0x564b891848a0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891848a0_pos" unit="mm" x="0" y="0" z="-161"/>
+      </physvol>
+      <physvol copynumber="6" name="EcalScint0x564b89184930">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184930_pos" unit="mm" x="0" y="0" z="-158"/>
+      </physvol>
+      <physvol copynumber="7" name="Absorber0x564b891849c0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891849c0_pos" unit="mm" x="0" y="0" z="-155"/>
+      </physvol>
+      <physvol copynumber="7" name="EcalScint0x564b89184a50">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184a50_pos" unit="mm" x="0" y="0" z="-152"/>
+      </physvol>
+      <physvol copynumber="8" name="Absorber0x564b89184ae0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184ae0_pos" unit="mm" x="0" y="0" z="-149"/>
+      </physvol>
+      <physvol copynumber="8" name="EcalScint0x564b89184c00">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184c00_pos" unit="mm" x="0" y="0" z="-146"/>
+      </physvol>
+      <physvol copynumber="9" name="Absorber0x564b89184c90">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184c90_pos" unit="mm" x="0" y="0" z="-143"/>
+      </physvol>
+      <physvol copynumber="9" name="EcalScint0x564b89184d20">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184d20_pos" unit="mm" x="0" y="0" z="-140"/>
+      </physvol>
+      <physvol copynumber="10" name="Absorber0x564b89184db0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184db0_pos" unit="mm" x="0" y="0" z="-137"/>
+      </physvol>
+      <physvol copynumber="10" name="EcalScint0x564b89184e40">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184e40_pos" unit="mm" x="0" y="0" z="-134"/>
+      </physvol>
+      <physvol copynumber="11" name="Absorber0x564b89184ed0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184ed0_pos" unit="mm" x="0" y="0" z="-131"/>
+      </physvol>
+      <physvol copynumber="11" name="EcalScint0x564b89184f60">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89184f60_pos" unit="mm" x="0" y="0" z="-128"/>
+      </physvol>
+      <physvol copynumber="12" name="Absorber0x564b89184ff0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89184ff0_pos" unit="mm" x="0" y="0" z="-125"/>
+      </physvol>
+      <physvol copynumber="12" name="EcalScint0x564b89185080">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185080_pos" unit="mm" x="0" y="0" z="-122"/>
+      </physvol>
+      <physvol copynumber="13" name="Absorber0x564b89185110">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185110_pos" unit="mm" x="0" y="0" z="-119"/>
+      </physvol>
+      <physvol copynumber="13" name="EcalScint0x564b891851a0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891851a0_pos" unit="mm" x="0" y="0" z="-116"/>
+      </physvol>
+      <physvol copynumber="14" name="Absorber0x564b89185230">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185230_pos" unit="mm" x="0" y="0" z="-113"/>
+      </physvol>
+      <physvol copynumber="14" name="EcalScint0x564b891852c0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891852c0_pos" unit="mm" x="0" y="0" z="-110"/>
+      </physvol>
+      <physvol copynumber="15" name="Absorber0x564b89185350">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185350_pos" unit="mm" x="0" y="0" z="-107"/>
+      </physvol>
+      <physvol copynumber="15" name="EcalScint0x564b891853e0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891853e0_pos" unit="mm" x="0" y="0" z="-104"/>
+      </physvol>
+      <physvol copynumber="16" name="Absorber0x564b89185470">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185470_pos" unit="mm" x="0" y="0" z="-101"/>
+      </physvol>
+      <physvol copynumber="16" name="EcalScint0x564b89185500">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185500_pos" unit="mm" x="0" y="0" z="-98"/>
+      </physvol>
+      <physvol copynumber="17" name="Absorber0x564b89185590">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185590_pos" unit="mm" x="0" y="0" z="-95"/>
+      </physvol>
+      <physvol copynumber="17" name="EcalScint0x564b89185620">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185620_pos" unit="mm" x="0" y="0" z="-92"/>
+      </physvol>
+      <physvol copynumber="18" name="Absorber0x564b891856b0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891856b0_pos" unit="mm" x="0" y="0" z="-89"/>
+      </physvol>
+      <physvol copynumber="18" name="EcalScint0x564b89185740">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185740_pos" unit="mm" x="0" y="0" z="-86"/>
+      </physvol>
+      <physvol copynumber="19" name="Absorber0x564b891857d0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891857d0_pos" unit="mm" x="0" y="0" z="-83"/>
+      </physvol>
+      <physvol copynumber="19" name="EcalScint0x564b89185860">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185860_pos" unit="mm" x="0" y="0" z="-80"/>
+      </physvol>
+      <physvol copynumber="20" name="Absorber0x564b891858f0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891858f0_pos" unit="mm" x="0" y="0" z="-77"/>
+      </physvol>
+      <physvol copynumber="20" name="EcalScint0x564b89185980">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185980_pos" unit="mm" x="0" y="0" z="-74"/>
+      </physvol>
+      <physvol copynumber="21" name="Absorber0x564b89185a10">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185a10_pos" unit="mm" x="0" y="0" z="-71"/>
+      </physvol>
+      <physvol copynumber="21" name="EcalScint0x564b89185aa0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185aa0_pos" unit="mm" x="0" y="0" z="-68"/>
+      </physvol>
+      <physvol copynumber="22" name="Absorber0x564b89185b30">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185b30_pos" unit="mm" x="0" y="0" z="-65"/>
+      </physvol>
+      <physvol copynumber="22" name="EcalScint0x564b89185bc0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185bc0_pos" unit="mm" x="0" y="0" z="-62"/>
+      </physvol>
+      <physvol copynumber="23" name="Absorber0x564b89185c50">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185c50_pos" unit="mm" x="0" y="0" z="-59"/>
+      </physvol>
+      <physvol copynumber="23" name="EcalScint0x564b89185ce0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185ce0_pos" unit="mm" x="0" y="0" z="-56"/>
+      </physvol>
+      <physvol copynumber="24" name="Absorber0x564b89185d70">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185d70_pos" unit="mm" x="0" y="0" z="-53"/>
+      </physvol>
+      <physvol copynumber="24" name="EcalScint0x564b89185e00">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185e00_pos" unit="mm" x="0" y="0" z="-50"/>
+      </physvol>
+      <physvol copynumber="25" name="Absorber0x564b89185e90">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185e90_pos" unit="mm" x="0" y="0" z="-47"/>
+      </physvol>
+      <physvol copynumber="25" name="EcalScint0x564b89185f20">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89185f20_pos" unit="mm" x="0" y="0" z="-44"/>
+      </physvol>
+      <physvol copynumber="26" name="Absorber0x564b89185fb0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89185fb0_pos" unit="mm" x="0" y="0" z="-41"/>
+      </physvol>
+      <physvol copynumber="26" name="EcalScint0x564b89186040">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186040_pos" unit="mm" x="0" y="0" z="-38"/>
+      </physvol>
+      <physvol copynumber="27" name="Absorber0x564b891860d0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891860d0_pos" unit="mm" x="0" y="0" z="-35"/>
+      </physvol>
+      <physvol copynumber="27" name="EcalScint0x564b89186160">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186160_pos" unit="mm" x="0" y="0" z="-32"/>
+      </physvol>
+      <physvol copynumber="28" name="Absorber0x564b891861f0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891861f0_pos" unit="mm" x="0" y="0" z="-29"/>
+      </physvol>
+      <physvol copynumber="28" name="EcalScint0x564b89186280">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186280_pos" unit="mm" x="0" y="0" z="-26"/>
+      </physvol>
+      <physvol copynumber="29" name="Absorber0x564b89186310">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186310_pos" unit="mm" x="0" y="0" z="-23"/>
+      </physvol>
+      <physvol copynumber="29" name="EcalScint0x564b891863a0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891863a0_pos" unit="mm" x="0" y="0" z="-20"/>
+      </physvol>
+      <physvol copynumber="30" name="Absorber0x564b89186430">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186430_pos" unit="mm" x="0" y="0" z="-17"/>
+      </physvol>
+      <physvol copynumber="30" name="EcalScint0x564b891864c0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891864c0_pos" unit="mm" x="0" y="0" z="-14"/>
+      </physvol>
+      <physvol copynumber="31" name="Absorber0x564b89186550">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186550_pos" unit="mm" x="0" y="0" z="-11"/>
+      </physvol>
+      <physvol copynumber="31" name="EcalScint0x564b891865e0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891865e0_pos" unit="mm" x="0" y="0" z="-8"/>
+      </physvol>
+      <physvol copynumber="32" name="Absorber0x564b89186670">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186670_pos" unit="mm" x="0" y="0" z="-5"/>
+      </physvol>
+      <physvol copynumber="32" name="EcalScint0x564b89186700">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186700_pos" unit="mm" x="0" y="0" z="-2"/>
+      </physvol>
+      <physvol copynumber="33" name="Absorber0x564b89186790">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186790_pos" unit="mm" x="0" y="0" z="1"/>
+      </physvol>
+      <physvol copynumber="33" name="EcalScint0x564b89186820">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186820_pos" unit="mm" x="0" y="0" z="4"/>
+      </physvol>
+      <physvol copynumber="34" name="Absorber0x564b891868b0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891868b0_pos" unit="mm" x="0" y="0" z="7"/>
+      </physvol>
+      <physvol copynumber="34" name="EcalScint0x564b89186940">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186940_pos" unit="mm" x="0" y="0" z="10"/>
+      </physvol>
+      <physvol copynumber="35" name="Absorber0x564b891869d0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891869d0_pos" unit="mm" x="0" y="0" z="13"/>
+      </physvol>
+      <physvol copynumber="35" name="EcalScint0x564b89186a60">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186a60_pos" unit="mm" x="0" y="0" z="16"/>
+      </physvol>
+      <physvol copynumber="36" name="Absorber0x564b89186af0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186af0_pos" unit="mm" x="0" y="0" z="19"/>
+      </physvol>
+      <physvol copynumber="36" name="EcalScint0x564b89186b80">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186b80_pos" unit="mm" x="0" y="0" z="22"/>
+      </physvol>
+      <physvol copynumber="37" name="Absorber0x564b89186c10">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186c10_pos" unit="mm" x="0" y="0" z="25"/>
+      </physvol>
+      <physvol copynumber="37" name="EcalScint0x564b89186ca0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186ca0_pos" unit="mm" x="0" y="0" z="28"/>
+      </physvol>
+      <physvol copynumber="38" name="Absorber0x564b89186d30">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186d30_pos" unit="mm" x="0" y="0" z="31"/>
+      </physvol>
+      <physvol copynumber="38" name="EcalScint0x564b89186dc0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186dc0_pos" unit="mm" x="0" y="0" z="34"/>
+      </physvol>
+      <physvol copynumber="39" name="Absorber0x564b89186e50">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186e50_pos" unit="mm" x="0" y="0" z="37"/>
+      </physvol>
+      <physvol copynumber="39" name="EcalScint0x564b89186ee0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89186ee0_pos" unit="mm" x="0" y="0" z="40"/>
+      </physvol>
+      <physvol copynumber="40" name="Absorber0x564b89186f70">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89186f70_pos" unit="mm" x="0" y="0" z="43"/>
+      </physvol>
+      <physvol copynumber="40" name="EcalScint0x564b89187000">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89187000_pos" unit="mm" x="0" y="0" z="46"/>
+      </physvol>
+      <physvol copynumber="41" name="Absorber0x564b89187090">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89187090_pos" unit="mm" x="0" y="0" z="49"/>
+      </physvol>
+      <physvol copynumber="41" name="EcalScint0x564b89187120">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89187120_pos" unit="mm" x="0" y="0" z="52"/>
+      </physvol>
+      <physvol copynumber="42" name="Absorber0x564b891871b0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891871b0_pos" unit="mm" x="0" y="0" z="55"/>
+      </physvol>
+      <physvol copynumber="42" name="EcalScint0x564b89187240">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89187240_pos" unit="mm" x="0" y="0" z="58"/>
+      </physvol>
+      <physvol copynumber="43" name="Absorber0x564b891872d0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891872d0_pos" unit="mm" x="0" y="0" z="61"/>
+      </physvol>
+      <physvol copynumber="43" name="EcalScint0x564b89187360">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89187360_pos" unit="mm" x="0" y="0" z="64"/>
+      </physvol>
+      <physvol copynumber="44" name="Absorber0x564b891873f0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891873f0_pos" unit="mm" x="0" y="0" z="67"/>
+      </physvol>
+      <physvol copynumber="44" name="EcalScint0x564b89187480">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89187480_pos" unit="mm" x="0" y="0" z="70"/>
+      </physvol>
+      <physvol copynumber="45" name="Absorber0x564b89187510">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89187510_pos" unit="mm" x="0" y="0" z="73"/>
+      </physvol>
+      <physvol copynumber="45" name="EcalScint0x564b891875a0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891875a0_pos" unit="mm" x="0" y="0" z="76"/>
+      </physvol>
+      <physvol copynumber="46" name="Absorber0x564b89187630">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89187630_pos" unit="mm" x="0" y="0" z="79"/>
+      </physvol>
+      <physvol copynumber="46" name="EcalScint0x564b891876c0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891876c0_pos" unit="mm" x="0" y="0" z="82"/>
+      </physvol>
+      <physvol copynumber="47" name="Absorber0x564b89187750">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89187750_pos" unit="mm" x="0" y="0" z="85"/>
+      </physvol>
+      <physvol copynumber="47" name="EcalScint0x564b891877e0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891877e0_pos" unit="mm" x="0" y="0" z="88"/>
+      </physvol>
+      <physvol copynumber="48" name="Absorber0x564b89187870">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89187870_pos" unit="mm" x="0" y="0" z="91"/>
+      </physvol>
+      <physvol copynumber="48" name="EcalScint0x564b89187900">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89187900_pos" unit="mm" x="0" y="0" z="94"/>
+      </physvol>
+      <physvol copynumber="49" name="Absorber0x564b89187990">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89187990_pos" unit="mm" x="0" y="0" z="97"/>
+      </physvol>
+      <physvol copynumber="49" name="EcalScint0x564b89188070">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188070_pos" unit="mm" x="0" y="0" z="100"/>
+      </physvol>
+      <physvol copynumber="50" name="Absorber0x564b89188100">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188100_pos" unit="mm" x="0" y="0" z="103"/>
+      </physvol>
+      <physvol copynumber="50" name="EcalScint0x564b89188190">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188190_pos" unit="mm" x="0" y="0" z="106"/>
+      </physvol>
+      <physvol copynumber="51" name="Absorber0x564b89188220">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188220_pos" unit="mm" x="0" y="0" z="109"/>
+      </physvol>
+      <physvol copynumber="51" name="EcalScint0x564b891882b0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891882b0_pos" unit="mm" x="0" y="0" z="112"/>
+      </physvol>
+      <physvol copynumber="52" name="Absorber0x564b89188340">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188340_pos" unit="mm" x="0" y="0" z="115"/>
+      </physvol>
+      <physvol copynumber="52" name="EcalScint0x564b891883d0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891883d0_pos" unit="mm" x="0" y="0" z="118"/>
+      </physvol>
+      <physvol copynumber="53" name="Absorber0x564b89188460">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188460_pos" unit="mm" x="0" y="0" z="121"/>
+      </physvol>
+      <physvol copynumber="53" name="EcalScint0x564b891884f0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b891884f0_pos" unit="mm" x="0" y="0" z="124"/>
+      </physvol>
+      <physvol copynumber="54" name="Absorber0x564b89188580">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188580_pos" unit="mm" x="0" y="0" z="127"/>
+      </physvol>
+      <physvol copynumber="54" name="EcalScint0x564b89188610">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188610_pos" unit="mm" x="0" y="0" z="130"/>
+      </physvol>
+      <physvol copynumber="55" name="Absorber0x564b891886a0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891886a0_pos" unit="mm" x="0" y="0" z="133"/>
+      </physvol>
+      <physvol copynumber="55" name="EcalScint0x564b89188730">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188730_pos" unit="mm" x="0" y="0" z="136"/>
+      </physvol>
+      <physvol copynumber="56" name="Absorber0x564b891887c0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891887c0_pos" unit="mm" x="0" y="0" z="139"/>
+      </physvol>
+      <physvol copynumber="56" name="EcalScint0x564b89188850">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188850_pos" unit="mm" x="0" y="0" z="142"/>
+      </physvol>
+      <physvol copynumber="57" name="Absorber0x564b891888e0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891888e0_pos" unit="mm" x="0" y="0" z="145"/>
+      </physvol>
+      <physvol copynumber="57" name="EcalScint0x564b89188970">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188970_pos" unit="mm" x="0" y="0" z="148"/>
+      </physvol>
+      <physvol copynumber="58" name="Absorber0x564b89188a00">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188a00_pos" unit="mm" x="0" y="0" z="151"/>
+      </physvol>
+      <physvol copynumber="58" name="EcalScint0x564b89188a90">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188a90_pos" unit="mm" x="0" y="0" z="154"/>
+      </physvol>
+      <physvol copynumber="59" name="Absorber0x564b89188b20">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188b20_pos" unit="mm" x="0" y="0" z="157"/>
+      </physvol>
+      <physvol copynumber="59" name="EcalScint0x564b89188bb0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188bb0_pos" unit="mm" x="0" y="0" z="160"/>
+      </physvol>
+      <physvol copynumber="60" name="Absorber0x564b89188c40">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188c40_pos" unit="mm" x="0" y="0" z="163"/>
+      </physvol>
+      <physvol copynumber="60" name="EcalScint0x564b89188cd0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188cd0_pos" unit="mm" x="0" y="0" z="166"/>
+      </physvol>
+      <physvol copynumber="61" name="Absorber0x564b89188d60">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188d60_pos" unit="mm" x="0" y="0" z="169"/>
+      </physvol>
+      <physvol copynumber="61" name="EcalScint0x564b89188df0">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188df0_pos" unit="mm" x="0" y="0" z="172"/>
+      </physvol>
+      <physvol copynumber="62" name="Absorber0x564b89188e80">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188e80_pos" unit="mm" x="0" y="0" z="175"/>
+      </physvol>
+      <physvol copynumber="62" name="EcalScint0x564b89188f10">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89188f10_pos" unit="mm" x="0" y="0" z="178"/>
+      </physvol>
+      <physvol copynumber="63" name="Absorber0x564b89188fa0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b89188fa0_pos" unit="mm" x="0" y="0" z="181"/>
+      </physvol>
+      <physvol copynumber="63" name="EcalScint0x564b89189030">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89189030_pos" unit="mm" x="0" y="0" z="184"/>
+      </physvol>
+      <physvol copynumber="64" name="Absorber0x564b891890c0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891890c0_pos" unit="mm" x="0" y="0" z="187"/>
+      </physvol>
+      <physvol copynumber="64" name="EcalScint0x564b89189960">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89189960_pos" unit="mm" x="0" y="0" z="190"/>
+      </physvol>
+      <physvol copynumber="65" name="Absorber0x564b891899f0">
+        <volumeref ref="Absorber0x564b89183c70"/>
+        <position name="Absorber0x564b891899f0_pos" unit="mm" x="0" y="0" z="193"/>
+      </physvol>
+      <physvol copynumber="65" name="EcalScint0x564b89189a80">
+        <volumeref ref="EcalScint0x564b89183ee0"/>
+        <position name="EcalScint0x564b89189a80_pos" unit="mm" x="0" y="0" z="196"/>
+      </physvol>
+    </volume>
+    <volume name="World0x564b891738f0">
+      <materialref ref="G4_Galactic0x564b89160d90"/>
+      <solidref ref="World0x564b89174ab0"/>
+      <physvol name="Converter0x564b891837f0">
+        <volumeref ref="Converter0x564b891836a0"/>
+        <position name="Converter0x564b891837f0_pos" unit="mm" x="0" y="0" z="-198"/>
+      </physvol>
+      <physvol name="SPD0x564b89189b10">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89189b10_pos" unit="mm" x="-181.8" y="181.8" z="-226"/>
+      </physvol>
+      <physvol name="PS0x564b89189c00">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89189c00_pos" unit="mm" x="-181.8" y="181.8" z="-170"/>
+      </physvol>
+      <physvol name="Tower0x564b89189d20">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89189d20_pos" unit="mm" x="-181.8" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="1" name="SPD0x564b89189e10">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89189e10_pos" unit="mm" x="-141.4" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="1" name="PS0x564b89189ea0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89189ea0_pos" unit="mm" x="-141.4" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="1" name="Tower0x564b89189f00">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89189f00_pos" unit="mm" x="-141.4" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="2" name="SPD0x564b89189f90">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89189f90_pos" unit="mm" x="-101" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="2" name="PS0x564b8918a050">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918a050_pos" unit="mm" x="-101" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="2" name="Tower0x564b8918a110">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918a110_pos" unit="mm" x="-101" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="3" name="SPD0x564b8918a1d0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918a1d0_pos" unit="mm" x="-60.6" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="3" name="PS0x564b8918a260">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918a260_pos" unit="mm" x="-60.6" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="3" name="Tower0x564b8918a2f0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918a2f0_pos" unit="mm" x="-60.6" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="4" name="SPD0x564b8918a380">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918a380_pos" unit="mm" x="-20.2" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="4" name="PS0x564b8918a410">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918a410_pos" unit="mm" x="-20.2" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="4" name="Tower0x564b8918a470">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918a470_pos" unit="mm" x="-20.2" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="5" name="SPD0x564b8918a520">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918a520_pos" unit="mm" x="20.2" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="5" name="PS0x564b8918a580">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918a580_pos" unit="mm" x="20.2" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="5" name="Tower0x564b8918a610">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918a610_pos" unit="mm" x="20.2" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="6" name="SPD0x564b8918a6a0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918a6a0_pos" unit="mm" x="60.6" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="6" name="PS0x564b8918a730">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918a730_pos" unit="mm" x="60.6" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="6" name="Tower0x564b8918a7c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918a7c0_pos" unit="mm" x="60.6" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="7" name="SPD0x564b8918a850">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918a850_pos" unit="mm" x="101" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="7" name="PS0x564b8918a8e0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918a8e0_pos" unit="mm" x="101" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="7" name="Tower0x564b8918a970">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918a970_pos" unit="mm" x="101" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="8" name="SPD0x564b8918aa00">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918aa00_pos" unit="mm" x="141.4" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="8" name="PS0x564b8918aa90">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918aa90_pos" unit="mm" x="141.4" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="8" name="Tower0x564b8918ab20">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ab20_pos" unit="mm" x="141.4" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="9" name="SPD0x564b8918ac40">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ac40_pos" unit="mm" x="181.8" y="181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="9" name="PS0x564b8918acd0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918acd0_pos" unit="mm" x="181.8" y="181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="9" name="Tower0x564b8918ad60">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ad60_pos" unit="mm" x="181.8" y="181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="10" name="SPD0x564b8918adf0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918adf0_pos" unit="mm" x="-181.8" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="10" name="PS0x564b8918ae80">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918ae80_pos" unit="mm" x="-181.8" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="10" name="Tower0x564b8918af10">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918af10_pos" unit="mm" x="-181.8" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="11" name="SPD0x564b8918afa0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918afa0_pos" unit="mm" x="-141.4" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="11" name="PS0x564b8918b030">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918b030_pos" unit="mm" x="-141.4" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="11" name="Tower0x564b8918b0c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918b0c0_pos" unit="mm" x="-141.4" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="12" name="SPD0x564b8918b150">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918b150_pos" unit="mm" x="-101" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="12" name="PS0x564b8918b1e0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918b1e0_pos" unit="mm" x="-101" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="12" name="Tower0x564b8918b270">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918b270_pos" unit="mm" x="-101" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="13" name="SPD0x564b8918b300">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918b300_pos" unit="mm" x="-60.6" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="13" name="PS0x564b8918b390">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918b390_pos" unit="mm" x="-60.6" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="13" name="Tower0x564b8918b420">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918b420_pos" unit="mm" x="-60.6" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="14" name="SPD0x564b8918b4b0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918b4b0_pos" unit="mm" x="-20.2" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="14" name="PS0x564b8918b540">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918b540_pos" unit="mm" x="-20.2" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="14" name="Tower0x564b8918b5d0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918b5d0_pos" unit="mm" x="-20.2" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="15" name="SPD0x564b8918b660">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918b660_pos" unit="mm" x="20.2" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="15" name="PS0x564b8918b6f0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918b6f0_pos" unit="mm" x="20.2" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="15" name="Tower0x564b8918b780">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918b780_pos" unit="mm" x="20.2" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="16" name="SPD0x564b8918b810">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918b810_pos" unit="mm" x="60.6" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="16" name="PS0x564b8918b8a0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918b8a0_pos" unit="mm" x="60.6" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="16" name="Tower0x564b8918b930">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918b930_pos" unit="mm" x="60.6" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="17" name="SPD0x564b8918b9c0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918b9c0_pos" unit="mm" x="101" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="17" name="PS0x564b8918ba50">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918ba50_pos" unit="mm" x="101" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="17" name="Tower0x564b8918bae0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918bae0_pos" unit="mm" x="101" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="18" name="SPD0x564b8918bb70">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918bb70_pos" unit="mm" x="141.4" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="18" name="PS0x564b8918bc00">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918bc00_pos" unit="mm" x="141.4" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="18" name="Tower0x564b8918bc90">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918bc90_pos" unit="mm" x="141.4" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="19" name="SPD0x564b8918bd20">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918bd20_pos" unit="mm" x="181.8" y="141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="19" name="PS0x564b8918bdb0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918bdb0_pos" unit="mm" x="181.8" y="141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="19" name="Tower0x564b8918be40">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918be40_pos" unit="mm" x="181.8" y="141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="20" name="SPD0x564b8918bed0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918bed0_pos" unit="mm" x="-181.8" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="20" name="PS0x564b8918bf60">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918bf60_pos" unit="mm" x="-181.8" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="20" name="Tower0x564b8918bff0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918bff0_pos" unit="mm" x="-181.8" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="21" name="SPD0x564b8918c080">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c080_pos" unit="mm" x="-141.4" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="21" name="PS0x564b8918c110">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918c110_pos" unit="mm" x="-141.4" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="21" name="Tower0x564b8918c1a0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918c1a0_pos" unit="mm" x="-141.4" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="22" name="SPD0x564b8918c230">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c230_pos" unit="mm" x="-101" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="22" name="PS0x564b89187a20">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89187a20_pos" unit="mm" x="-101" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="22" name="Tower0x564b89187ab0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89187ab0_pos" unit="mm" x="-101" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="23" name="SPD0x564b89187b40">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89187b40_pos" unit="mm" x="-60.6" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="23" name="PS0x564b89187bd0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89187bd0_pos" unit="mm" x="-60.6" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="23" name="Tower0x564b89187c60">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89187c60_pos" unit="mm" x="-60.6" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="24" name="SPD0x564b89187cf0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89187cf0_pos" unit="mm" x="-20.2" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="24" name="PS0x564b89187d80">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89187d80_pos" unit="mm" x="-20.2" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="24" name="Tower0x564b89187e10">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89187e10_pos" unit="mm" x="-20.2" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="25" name="SPD0x564b89187ea0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89187ea0_pos" unit="mm" x="20.2" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="25" name="PS0x564b89187f30">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89187f30_pos" unit="mm" x="20.2" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="25" name="Tower0x564b89187fc0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89187fc0_pos" unit="mm" x="20.2" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="26" name="SPD0x564b8918cf50">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918cf50_pos" unit="mm" x="60.6" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="26" name="PS0x564b8918cfe0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918cfe0_pos" unit="mm" x="60.6" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="26" name="Tower0x564b8918d070">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918d070_pos" unit="mm" x="60.6" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="27" name="SPD0x564b8918d100">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918d100_pos" unit="mm" x="101" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="27" name="PS0x564b8918d190">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918d190_pos" unit="mm" x="101" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="27" name="Tower0x564b8918d220">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918d220_pos" unit="mm" x="101" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="28" name="SPD0x564b8918d2b0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918d2b0_pos" unit="mm" x="141.4" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="28" name="PS0x564b8918d340">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918d340_pos" unit="mm" x="141.4" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="28" name="Tower0x564b8918d3d0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918d3d0_pos" unit="mm" x="141.4" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="29" name="SPD0x564b8918d460">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918d460_pos" unit="mm" x="181.8" y="101" z="-226"/>
+      </physvol>
+      <physvol copynumber="29" name="PS0x564b8918d4f0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918d4f0_pos" unit="mm" x="181.8" y="101" z="-170"/>
+      </physvol>
+      <physvol copynumber="29" name="Tower0x564b8918d580">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918d580_pos" unit="mm" x="181.8" y="101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="30" name="SPD0x564b8918d610">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918d610_pos" unit="mm" x="-181.8" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="30" name="PS0x564b8918d6a0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918d6a0_pos" unit="mm" x="-181.8" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="30" name="Tower0x564b8918d730">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918d730_pos" unit="mm" x="-181.8" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="31" name="SPD0x564b8918d7c0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918d7c0_pos" unit="mm" x="-141.4" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="31" name="PS0x564b8918d850">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918d850_pos" unit="mm" x="-141.4" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="31" name="Tower0x564b8918d8e0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918d8e0_pos" unit="mm" x="-141.4" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="32" name="SPD0x564b8918d970">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918d970_pos" unit="mm" x="-101" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="32" name="PS0x564b8918da00">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918da00_pos" unit="mm" x="-101" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="32" name="Tower0x564b8918da90">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918da90_pos" unit="mm" x="-101" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="33" name="SPD0x564b8918db20">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918db20_pos" unit="mm" x="-60.6" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="33" name="PS0x564b8918dbb0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918dbb0_pos" unit="mm" x="-60.6" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="33" name="Tower0x564b8918dc40">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918dc40_pos" unit="mm" x="-60.6" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="34" name="SPD0x564b8918dcd0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918dcd0_pos" unit="mm" x="-20.2" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="34" name="PS0x564b8918dd60">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918dd60_pos" unit="mm" x="-20.2" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="34" name="Tower0x564b8918ddf0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ddf0_pos" unit="mm" x="-20.2" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="35" name="SPD0x564b8918de80">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918de80_pos" unit="mm" x="20.2" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="35" name="PS0x564b8918df10">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918df10_pos" unit="mm" x="20.2" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="35" name="Tower0x564b8918dfa0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918dfa0_pos" unit="mm" x="20.2" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="36" name="SPD0x564b8918e030">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918e030_pos" unit="mm" x="60.6" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="36" name="PS0x564b8918e0c0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918e0c0_pos" unit="mm" x="60.6" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="36" name="Tower0x564b8918e150">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918e150_pos" unit="mm" x="60.6" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="37" name="SPD0x564b8918e1e0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918e1e0_pos" unit="mm" x="101" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="37" name="PS0x564b8918e270">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918e270_pos" unit="mm" x="101" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="37" name="Tower0x564b8918e300">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918e300_pos" unit="mm" x="101" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="38" name="SPD0x564b8918e390">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918e390_pos" unit="mm" x="141.4" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="38" name="PS0x564b8918e420">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918e420_pos" unit="mm" x="141.4" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="38" name="Tower0x564b8918e4b0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918e4b0_pos" unit="mm" x="141.4" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="39" name="SPD0x564b8918e540">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918e540_pos" unit="mm" x="181.8" y="60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="39" name="PS0x564b8918e5d0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918e5d0_pos" unit="mm" x="181.8" y="60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="39" name="Tower0x564b8918e660">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918e660_pos" unit="mm" x="181.8" y="60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="40" name="SPD0x564b8918e6f0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918e6f0_pos" unit="mm" x="-181.8" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="40" name="PS0x564b8918e780">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918e780_pos" unit="mm" x="-181.8" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="40" name="Tower0x564b8918e810">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918e810_pos" unit="mm" x="-181.8" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="41" name="SPD0x564b8918e8a0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918e8a0_pos" unit="mm" x="-141.4" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="41" name="PS0x564b8918e930">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918e930_pos" unit="mm" x="-141.4" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="41" name="Tower0x564b8918e9c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918e9c0_pos" unit="mm" x="-141.4" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="42" name="SPD0x564b8918ea50">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ea50_pos" unit="mm" x="-101" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="42" name="PS0x564b8918eae0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918eae0_pos" unit="mm" x="-101" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="42" name="Tower0x564b8918f380">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918f380_pos" unit="mm" x="-101" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="43" name="SPD0x564b8918f410">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918f410_pos" unit="mm" x="-60.6" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="43" name="PS0x564b8918f4a0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918f4a0_pos" unit="mm" x="-60.6" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="43" name="Tower0x564b8918f530">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918f530_pos" unit="mm" x="-60.6" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="44" name="SPD0x564b8918f5c0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918f5c0_pos" unit="mm" x="-20.2" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="44" name="PS0x564b8918f650">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918f650_pos" unit="mm" x="-20.2" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="44" name="Tower0x564b8918f6e0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918f6e0_pos" unit="mm" x="-20.2" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="45" name="SPD0x564b8918f770">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918f770_pos" unit="mm" x="20.2" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="45" name="PS0x564b8918f800">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918f800_pos" unit="mm" x="20.2" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="45" name="Tower0x564b8918f890">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918f890_pos" unit="mm" x="20.2" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="46" name="SPD0x564b8918f920">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918f920_pos" unit="mm" x="60.6" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="46" name="PS0x564b8918f9b0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918f9b0_pos" unit="mm" x="60.6" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="46" name="Tower0x564b8918fa40">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918fa40_pos" unit="mm" x="60.6" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="47" name="SPD0x564b8918fad0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918fad0_pos" unit="mm" x="101" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="47" name="PS0x564b8918fb60">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918fb60_pos" unit="mm" x="101" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="47" name="Tower0x564b8918fbf0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918fbf0_pos" unit="mm" x="101" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="48" name="SPD0x564b8918fc80">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918fc80_pos" unit="mm" x="141.4" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="48" name="PS0x564b8918fd10">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918fd10_pos" unit="mm" x="141.4" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="48" name="Tower0x564b8918fda0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918fda0_pos" unit="mm" x="141.4" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="49" name="SPD0x564b8918fe30">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918fe30_pos" unit="mm" x="181.8" y="20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="49" name="PS0x564b8918fec0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918fec0_pos" unit="mm" x="181.8" y="20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="49" name="Tower0x564b8918ff50">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ff50_pos" unit="mm" x="181.8" y="20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="50" name="SPD0x564b8918ffe0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ffe0_pos" unit="mm" x="-181.8" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="50" name="PS0x564b89190070">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190070_pos" unit="mm" x="-181.8" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="50" name="Tower0x564b89190100">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190100_pos" unit="mm" x="-181.8" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="51" name="SPD0x564b89190190">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190190_pos" unit="mm" x="-141.4" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="51" name="PS0x564b89190220">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190220_pos" unit="mm" x="-141.4" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="51" name="Tower0x564b891902b0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891902b0_pos" unit="mm" x="-141.4" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="52" name="SPD0x564b89190340">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190340_pos" unit="mm" x="-101" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="52" name="PS0x564b891903d0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891903d0_pos" unit="mm" x="-101" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="52" name="Tower0x564b89190460">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190460_pos" unit="mm" x="-101" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="53" name="SPD0x564b891904f0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891904f0_pos" unit="mm" x="-60.6" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="53" name="PS0x564b89190580">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190580_pos" unit="mm" x="-60.6" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="53" name="Tower0x564b89190610">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190610_pos" unit="mm" x="-60.6" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="54" name="SPD0x564b891906a0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891906a0_pos" unit="mm" x="-20.2" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="54" name="PS0x564b89190730">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190730_pos" unit="mm" x="-20.2" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="54" name="Tower0x564b891907c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891907c0_pos" unit="mm" x="-20.2" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="55" name="SPD0x564b89190850">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190850_pos" unit="mm" x="20.2" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="55" name="PS0x564b891908e0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891908e0_pos" unit="mm" x="20.2" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="55" name="Tower0x564b89190970">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190970_pos" unit="mm" x="20.2" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="56" name="SPD0x564b89190a00">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190a00_pos" unit="mm" x="60.6" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="56" name="PS0x564b89190a90">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190a90_pos" unit="mm" x="60.6" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="56" name="Tower0x564b89190b20">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190b20_pos" unit="mm" x="60.6" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="57" name="SPD0x564b89190bb0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190bb0_pos" unit="mm" x="101" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="57" name="PS0x564b89190c40">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190c40_pos" unit="mm" x="101" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="57" name="Tower0x564b89190cd0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190cd0_pos" unit="mm" x="101" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="58" name="SPD0x564b89190d60">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190d60_pos" unit="mm" x="141.4" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="58" name="PS0x564b89190df0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190df0_pos" unit="mm" x="141.4" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="58" name="Tower0x564b89190e80">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89190e80_pos" unit="mm" x="141.4" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="59" name="SPD0x564b89190f10">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89190f10_pos" unit="mm" x="181.8" y="-20.2" z="-226"/>
+      </physvol>
+      <physvol copynumber="59" name="PS0x564b89190fa0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89190fa0_pos" unit="mm" x="181.8" y="-20.2" z="-170"/>
+      </physvol>
+      <physvol copynumber="59" name="Tower0x564b89191030">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191030_pos" unit="mm" x="181.8" y="-20.2" z="35.5"/>
+      </physvol>
+      <physvol copynumber="60" name="SPD0x564b891910c0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891910c0_pos" unit="mm" x="-181.8" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="60" name="PS0x564b89191150">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191150_pos" unit="mm" x="-181.8" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="60" name="Tower0x564b891911e0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891911e0_pos" unit="mm" x="-181.8" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="61" name="SPD0x564b89191270">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191270_pos" unit="mm" x="-141.4" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="61" name="PS0x564b89191300">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191300_pos" unit="mm" x="-141.4" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="61" name="Tower0x564b89191390">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191390_pos" unit="mm" x="-141.4" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="62" name="SPD0x564b89191420">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191420_pos" unit="mm" x="-101" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="62" name="PS0x564b891914b0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891914b0_pos" unit="mm" x="-101" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="62" name="Tower0x564b89191540">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191540_pos" unit="mm" x="-101" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="63" name="SPD0x564b891915d0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891915d0_pos" unit="mm" x="-60.6" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="63" name="PS0x564b89191660">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191660_pos" unit="mm" x="-60.6" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="63" name="Tower0x564b891916f0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891916f0_pos" unit="mm" x="-60.6" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="64" name="SPD0x564b89191780">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191780_pos" unit="mm" x="-20.2" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="64" name="PS0x564b89191810">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191810_pos" unit="mm" x="-20.2" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="64" name="Tower0x564b891918a0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891918a0_pos" unit="mm" x="-20.2" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="65" name="SPD0x564b89191930">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191930_pos" unit="mm" x="20.2" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="65" name="PS0x564b891919c0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891919c0_pos" unit="mm" x="20.2" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="65" name="Tower0x564b89191a50">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191a50_pos" unit="mm" x="20.2" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="66" name="SPD0x564b89191ae0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191ae0_pos" unit="mm" x="60.6" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="66" name="PS0x564b89191b70">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191b70_pos" unit="mm" x="60.6" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="66" name="Tower0x564b89191c00">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191c00_pos" unit="mm" x="60.6" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="67" name="SPD0x564b89191c90">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191c90_pos" unit="mm" x="101" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="67" name="PS0x564b89191d20">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191d20_pos" unit="mm" x="101" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="67" name="Tower0x564b89191db0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191db0_pos" unit="mm" x="101" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="68" name="SPD0x564b89191e40">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191e40_pos" unit="mm" x="141.4" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="68" name="PS0x564b89191ed0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89191ed0_pos" unit="mm" x="141.4" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="68" name="Tower0x564b89191f60">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89191f60_pos" unit="mm" x="141.4" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="69" name="SPD0x564b89191ff0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89191ff0_pos" unit="mm" x="181.8" y="-60.6" z="-226"/>
+      </physvol>
+      <physvol copynumber="69" name="PS0x564b89192080">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192080_pos" unit="mm" x="181.8" y="-60.6" z="-170"/>
+      </physvol>
+      <physvol copynumber="69" name="Tower0x564b89192110">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192110_pos" unit="mm" x="181.8" y="-60.6" z="35.5"/>
+      </physvol>
+      <physvol copynumber="70" name="SPD0x564b891921a0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891921a0_pos" unit="mm" x="-181.8" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="70" name="PS0x564b89192230">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192230_pos" unit="mm" x="-181.8" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="70" name="Tower0x564b891922c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891922c0_pos" unit="mm" x="-181.8" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="71" name="SPD0x564b89192350">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192350_pos" unit="mm" x="-141.4" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="71" name="PS0x564b891923e0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891923e0_pos" unit="mm" x="-141.4" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="71" name="Tower0x564b89192470">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192470_pos" unit="mm" x="-141.4" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="72" name="SPD0x564b89192500">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192500_pos" unit="mm" x="-101" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="72" name="PS0x564b89192590">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192590_pos" unit="mm" x="-101" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="72" name="Tower0x564b89192620">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192620_pos" unit="mm" x="-101" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="73" name="SPD0x564b891926b0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891926b0_pos" unit="mm" x="-60.6" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="73" name="PS0x564b89192740">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192740_pos" unit="mm" x="-60.6" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="73" name="Tower0x564b891927d0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891927d0_pos" unit="mm" x="-60.6" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="74" name="SPD0x564b89192860">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192860_pos" unit="mm" x="-20.2" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="74" name="PS0x564b891928f0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891928f0_pos" unit="mm" x="-20.2" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="74" name="Tower0x564b89192980">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192980_pos" unit="mm" x="-20.2" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="75" name="SPD0x564b89192a10">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192a10_pos" unit="mm" x="20.2" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="75" name="PS0x564b89192aa0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192aa0_pos" unit="mm" x="20.2" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="75" name="Tower0x564b89192b30">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192b30_pos" unit="mm" x="20.2" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="76" name="SPD0x564b89192bc0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192bc0_pos" unit="mm" x="60.6" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="76" name="PS0x564b89192c50">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192c50_pos" unit="mm" x="60.6" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="76" name="Tower0x564b89192ce0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192ce0_pos" unit="mm" x="60.6" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="77" name="SPD0x564b89192d70">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192d70_pos" unit="mm" x="101" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="77" name="PS0x564b89192e00">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192e00_pos" unit="mm" x="101" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="77" name="Tower0x564b89192e90">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89192e90_pos" unit="mm" x="101" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="78" name="SPD0x564b89192f20">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89192f20_pos" unit="mm" x="141.4" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="78" name="PS0x564b89192fb0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89192fb0_pos" unit="mm" x="141.4" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="78" name="Tower0x564b89193040">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89193040_pos" unit="mm" x="141.4" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="79" name="SPD0x564b891930d0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891930d0_pos" unit="mm" x="181.8" y="-101" z="-226"/>
+      </physvol>
+      <physvol copynumber="79" name="PS0x564b89193160">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89193160_pos" unit="mm" x="181.8" y="-101" z="-170"/>
+      </physvol>
+      <physvol copynumber="79" name="Tower0x564b891931f0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891931f0_pos" unit="mm" x="181.8" y="-101" z="35.5"/>
+      </physvol>
+      <physvol copynumber="80" name="SPD0x564b89193280">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89193280_pos" unit="mm" x="-181.8" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="80" name="PS0x564b89193310">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89193310_pos" unit="mm" x="-181.8" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="80" name="Tower0x564b891933a0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891933a0_pos" unit="mm" x="-181.8" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="81" name="SPD0x564b89193430">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89193430_pos" unit="mm" x="-141.4" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="81" name="PS0x564b891934c0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891934c0_pos" unit="mm" x="-141.4" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="81" name="Tower0x564b89193550">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89193550_pos" unit="mm" x="-141.4" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="82" name="SPD0x564b891935e0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b891935e0_pos" unit="mm" x="-101" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="82" name="PS0x564b89193670">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89193670_pos" unit="mm" x="-101" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="82" name="Tower0x564b89193700">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89193700_pos" unit="mm" x="-101" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="83" name="SPD0x564b89193790">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89193790_pos" unit="mm" x="-60.6" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="83" name="PS0x564b89193820">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b89193820_pos" unit="mm" x="-60.6" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="83" name="Tower0x564b891938b0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891938b0_pos" unit="mm" x="-60.6" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="84" name="SPD0x564b89193940">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89193940_pos" unit="mm" x="-20.2" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="84" name="PS0x564b891939d0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891939d0_pos" unit="mm" x="-20.2" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="84" name="Tower0x564b89193a60">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89193a60_pos" unit="mm" x="-20.2" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="85" name="SPD0x564b89193af0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89193af0_pos" unit="mm" x="20.2" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="85" name="PS0x564b8918eb70">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918eb70_pos" unit="mm" x="20.2" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="85" name="Tower0x564b8918ec00">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ec00_pos" unit="mm" x="20.2" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="86" name="SPD0x564b8918ec90">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ec90_pos" unit="mm" x="60.6" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="86" name="PS0x564b8918ed20">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918ed20_pos" unit="mm" x="60.6" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="86" name="Tower0x564b8918edb0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918edb0_pos" unit="mm" x="60.6" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="87" name="SPD0x564b8918ee40">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ee40_pos" unit="mm" x="101" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="87" name="PS0x564b8918eed0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918eed0_pos" unit="mm" x="101" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="87" name="Tower0x564b8918ef60">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ef60_pos" unit="mm" x="101" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="88" name="SPD0x564b8918eff0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918eff0_pos" unit="mm" x="141.4" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="88" name="PS0x564b8918f080">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918f080_pos" unit="mm" x="141.4" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="88" name="Tower0x564b8918f110">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918f110_pos" unit="mm" x="141.4" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="89" name="SPD0x564b8918f1a0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918f1a0_pos" unit="mm" x="181.8" y="-141.4" z="-226"/>
+      </physvol>
+      <physvol copynumber="89" name="PS0x564b8918f230">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918f230_pos" unit="mm" x="181.8" y="-141.4" z="-170"/>
+      </physvol>
+      <physvol copynumber="89" name="Tower0x564b8918f2c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918f2c0_pos" unit="mm" x="181.8" y="-141.4" z="35.5"/>
+      </physvol>
+      <physvol copynumber="90" name="SPD0x564b8918c2c0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c2c0_pos" unit="mm" x="-181.8" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="90" name="PS0x564b8918c320">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918c320_pos" unit="mm" x="-181.8" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="90" name="Tower0x564b8918c3b0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918c3b0_pos" unit="mm" x="-181.8" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="91" name="SPD0x564b8918c440">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c440_pos" unit="mm" x="-141.4" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="91" name="PS0x564b8918c4d0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918c4d0_pos" unit="mm" x="-141.4" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="91" name="Tower0x564b8918c560">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918c560_pos" unit="mm" x="-141.4" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="92" name="SPD0x564b8918c5f0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c5f0_pos" unit="mm" x="-101" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="92" name="PS0x564b8918c680">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918c680_pos" unit="mm" x="-101" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="92" name="Tower0x564b8918c710">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918c710_pos" unit="mm" x="-101" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="93" name="SPD0x564b8918c7a0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c7a0_pos" unit="mm" x="-60.6" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="93" name="PS0x564b8918c830">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918c830_pos" unit="mm" x="-60.6" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="93" name="Tower0x564b8918c8c0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918c8c0_pos" unit="mm" x="-60.6" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="94" name="SPD0x564b8918c950">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918c950_pos" unit="mm" x="-20.2" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="94" name="PS0x564b8918c9e0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918c9e0_pos" unit="mm" x="-20.2" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="94" name="Tower0x564b8918ca70">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918ca70_pos" unit="mm" x="-20.2" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="95" name="SPD0x564b8918cb00">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918cb00_pos" unit="mm" x="20.2" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="95" name="PS0x564b8918cb90">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918cb90_pos" unit="mm" x="20.2" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="95" name="Tower0x564b8918cc20">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918cc20_pos" unit="mm" x="20.2" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="96" name="SPD0x564b8918ccb0">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ccb0_pos" unit="mm" x="60.6" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="96" name="PS0x564b8918cd40">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918cd40_pos" unit="mm" x="60.6" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="96" name="Tower0x564b8918cdd0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b8918cdd0_pos" unit="mm" x="60.6" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="97" name="SPD0x564b8918ce60">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b8918ce60_pos" unit="mm" x="101" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="97" name="PS0x564b8918cef0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b8918cef0_pos" unit="mm" x="101" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="97" name="Tower0x564b891964d0">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b891964d0_pos" unit="mm" x="101" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="98" name="SPD0x564b89196560">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89196560_pos" unit="mm" x="141.4" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="98" name="PS0x564b891965f0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891965f0_pos" unit="mm" x="141.4" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="98" name="Tower0x564b89196680">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89196680_pos" unit="mm" x="141.4" y="-181.8" z="35.5"/>
+      </physvol>
+      <physvol copynumber="99" name="SPD0x564b89196710">
+        <volumeref ref="SPD0x564b89173840"/>
+        <position name="SPD0x564b89196710_pos" unit="mm" x="181.8" y="-181.8" z="-226"/>
+      </physvol>
+      <physvol copynumber="99" name="PS0x564b891967a0">
+        <volumeref ref="PS0x564b89171f50"/>
+        <position name="PS0x564b891967a0_pos" unit="mm" x="181.8" y="-181.8" z="-170"/>
+      </physvol>
+      <physvol copynumber="99" name="Tower0x564b89196830">
+        <volumeref ref="Tower0x564b89183a00"/>
+        <position name="Tower0x564b89196830_pos" unit="mm" x="181.8" y="-181.8" z="35.5"/>
+      </physvol>
+    </volume>
+  </structure>
+
+  <setup name="Default" version="1.0">
+    <world ref="World0x564b891738f0"/>
+  </setup>
+
+</gdml>

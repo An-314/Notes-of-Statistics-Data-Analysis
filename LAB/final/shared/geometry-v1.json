@@ -1,0 +1,17 @@
+{
+  "cells_per_side": 10,
+  "window_radius_cells": 1,
+  "ecal_layers": 66,
+  "spd_thickness_mm": 15,
+  "converter_thickness_mm": 15,
+  "ps_thickness_mm": 15,
+  "absorber_thickness_mm": 2,
+  "scintillator_thickness_mm": 4,
+  "source_distance_mm": 5000,
+  "cone_half_angle_rad": 0.01,
+  "world_width_mm": 2000,
+  "world_end_margin_mm": 1000,
+  "world_material": "G4_Galactic",
+  "absorber_material": "G4_Pb",
+  "scintillator_material": "G4_POLYSTYRENE"
+}

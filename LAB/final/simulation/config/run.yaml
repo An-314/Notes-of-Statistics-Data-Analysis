@@ -1,0 +1,51 @@
+physics_list: FTFP_BERT # Geant4 参考物理列表，随每一组样本写入 ROOT
+
+# 探测器基本尺寸
+geometry:
+    cells_per_side: 10
+    pitch_mm: 40.4
+    tile_gap_mm: 0
+    spd_thickness_mm: 15
+    spd_converter_gap_mm: 13
+    converter_thickness_mm: 15
+    converter_ps_gap_mm: 13
+    ps_thickness_mm: 15
+    ps_ecal_gap_mm: 0
+    ecal_layers: 66
+    absorber_thickness_mm: 2
+    scintillator_thickness_mm: 4
+    source_distance_mm: 5000
+    cone_half_angle_rad: 0.01
+    world_width_mm: 2000
+    world_end_margin_mm: 1000
+    world_material: G4_Galactic
+    absorber_material: G4_Pb
+    scintillator_material: G4_POLYSTYRENE
+
+events: 2000 # 每组束流的事例数
+chunk_size: 100 # 每个独立输运分片的最大事例数
+seed_stride: 1000000 # 第 i 批的种子为该束流的 seed + i × seed_stride
+
+# 相对目录以本 YAML 所在目录为起点。{events} 表示每组的事例数
+paths:
+    output_dir: ../../runs/{events}/data
+    parts_dir: ../../runs/{events}/parts
+    build_dir: ../build
+    gdml_file: ../docs/detector.gdml # 完整 Geant4 几何，由 make geometry 输出
+    model_pdf: ../docs/detector-model.pdf # make render 同时输出同名 PNG
+    shower_pdf: ../docs/shower-event.pdf # make shower 同时输出同名 PNG
+
+# 每行定义一类入射束，并决定生成的 ROOT 文件名
+samples:
+    # <样本名>: { pdg: <初级粒子 PDG 编码>, kinetic_GeV: <粒子枪动能>, seed: <首个分片的随机种子> }
+    gamma_1: { pdg: 22, kinetic_GeV: 1, seed: 2201 }
+    gamma_2: { pdg: 22, kinetic_GeV: 2, seed: 2202 }
+    gamma_5: { pdg: 22, kinetic_GeV: 5, seed: 2205 }
+    gamma_10: { pdg: 22, kinetic_GeV: 10, seed: 2210 }
+    gamma_50: { pdg: 22, kinetic_GeV: 50, seed: 2250 }
+    gamma_100: { pdg: 22, kinetic_GeV: 100, seed: 261300 }
+    gamma_200: { pdg: 22, kinetic_GeV: 200, seed: 261400 }
+    gamma_300: { pdg: 22, kinetic_GeV: 300, seed: 261500 }
+    electron_50: { pdg: 11, kinetic_GeV: 50, seed: 262050 }
+    piplus_50: { pdg: 211, kinetic_GeV: 50, seed: 263050 }
+    pi0_10: { pdg: 111, kinetic_GeV: 10, seed: 264010 }
