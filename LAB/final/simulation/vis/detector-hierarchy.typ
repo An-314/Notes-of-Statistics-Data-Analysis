@@ -1,4 +1,4 @@
-// 从 simulation/ 编译：typst compile --root . vis/detector-hierarchy.typ docs/detector-hierarchy.pdf
+// 从 simulation/ 编译：typst compile --root . vis/detector-hierarchy.typ figures/detector-hierarchy.pdf
 #import "diagram-theme.typ": *
 #set document(title: "Geant4 探测器体积的母子关系")
 #set page(width: 243mm, height: auto, margin: 1.4mm, fill: white)
@@ -6,7 +6,7 @@
 #set block(spacing: 0pt)
 
 // 格数和层厚跟随模拟清单。框内只画一个逻辑体，用 × 标出副本数。
-#let geom = yaml("../config/run.yaml").geometry
+#let geom = run-config().geometry
 #let side = geom.cells_per_side
 #let copies = side * side
 #let grid-size = [#side × #side]
@@ -29,7 +29,7 @@
 
 #block(width: 100%, stroke: 1.3pt + dark, radius: 2.4mm, inset: 5mm)[
   #grid(columns: (auto, 1fr, auto), align: horizon, column-gutter: 5mm,
-    heading("World"), [世界体], note([默认配置　·　从左至右沿束流方向 +z]))
+    heading("World"), [世界体], note([从左至右沿束流方向 +z]))
   #v(5mm)
   #grid(columns: (1.02fr, 1.12fr, 1.02fr, 3fr), gutter: 3mm,
     card(scint, [SPD × #copies], [闪烁格], detail: [#grid-size 阵列]),

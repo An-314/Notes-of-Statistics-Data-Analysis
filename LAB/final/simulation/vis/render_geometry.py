@@ -173,7 +173,6 @@ def draw_model(page, solids):
     arrow.Draw()
     page.objects.append(arrow)
     page.text(start[0]-4, start[1]-19, "beam  +z", 22, bold=True)
-    return [b-a for a,b in zip(low,high)]
 
 
 def section(page, blocks, y, height):
@@ -204,9 +203,7 @@ def render(path, destination, with_png=False):
 
     page = Sheet()
     page.text(56, 777, "Shashlik sampling calorimeter", 48, bold=True)
-    dims = draw_model(page, solids)
-    page.text(58, 131, f"{dims[0]:g} #times {dims[1]:g} mm face   /   {dims[2]:g} mm along the beam", 27, bold=True)
-    page.text(58, 90, f"{len(towers)} towers   /   {len(layers)//2} sampling periods per tower", 24)
+    draw_model(page, solids)
     page.line(820, 102, 820, 678, "#ded3e5")
 
     page.text(860, 650, "Through one tower", 31, bold=True)
@@ -244,10 +241,10 @@ def render(path, destination, with_png=False):
         page.text(map_layer(s.center(2)), 181, name, 20, align=21, bold=True, ink="#1e002d")
         page.text(map_layer(s.center(2)), 138, f"{s.z_size:g} mm", 20, align=21)
 
-    for x, group, fill in ((58, period[1], SCINT[2]), (325, period[0], METAL[2])):
-        page.rect(x, 32, x+19, 51, fill)
+    for x, group, fill in ((230, period[1], SCINT[2]), (475, period[0], METAL[2])):
+        page.rect(x, 137, x+19, 156, fill)
         label = group.material.removeprefix("G4_").replace("_"," ").capitalize()
-        page.text(x+28, 33, "Lead (Pb)" if label == "Pb" else label, 21)
+        page.text(x+28, 138, "Lead (Pb)" if label == "Pb" else label, 21)
     save_figure(page, destination, with_png)
 
 

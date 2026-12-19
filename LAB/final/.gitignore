@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+
+# 原始 ROOT、重建 ROOT 和本地历史备份不进入源码版本库。
+/archive/
+/runs/*/*
+!/runs/*/results/
+!/runs/*/figures/
+!/runs/*/figures/*.pdf
+
+# 课程仓库默认忽略 PDF，这两处分别存放作业输入和最终答辩稿。
+!/docs/*.pdf
+!/deliverables/*.pdf

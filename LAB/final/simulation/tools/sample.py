@@ -11,7 +11,6 @@ from pathlib import Path
 import sys
 import tempfile
 
-import ROOT
 import yaml
 
 from config import DEFAULT_CONFIG, positive_int, read_config
@@ -32,31 +31,22 @@ def transport_signature(revision, config, beam):
     return hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
 
 
-def check(path, config, beam, plan):
+def check(path, config, beam, plan, signature=None):
     """逐事例检查合并样本，同时核对配置中的几何和分片清单。"""
     return validate(path, beam.pdg, beam.energy, config.events, beam.seed,
-                    expected_geometry=config.geometry, expected_physics=config.physics_list, expected_parts=plan)
+                    expected_geometry=config.geometry, expected_physics=config.physics_list,
+                    expected_parts=plan, expected_signature=signature)
 
 
-def reusable_sample(path, config, beam, plan, signature, legacy_signature):
-    """按实际 ROOT 数据核对归档样本；有生产记录时一并核对输运版本。"""
+def reusable_sample(path, config, beam, plan, signature):
+    """核对已有样本的输运签名、几何和事件数据。"""
     if not path.is_file():
         return False
     try:
-        with ROOT.TFile.Open(str(path)) as source:
-            saved = source.Get("transport_signature")
-            if saved and saved.GetTitle() != signature:
-                return False
-            is_legacy = not saved
-        if is_legacy and legacy_signature.exists() and legacy_signature.read_text() != signature:
-            return False
-        check(path, config, beam, plan)
+        check(path, config, beam, plan, signature)
     except (OSError, RuntimeError, ValueError) as error:
         print(f"Rebuilding {path.name}: {error}", flush=True)
         return False
-    # 早期文件没有输运版本字段，初次接收后记录已核对的版本，供后续变更检查。
-    if is_legacy:
-        legacy_signature.write_text(signature)
     return True
 
 
@@ -71,7 +61,7 @@ def simulate_sample(name, config, binary, revision, pool):
     config.output_dir.mkdir(parents=True, exist_ok=True)
     with (work / "run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if reusable_sample(output, config, beam, plan, signature, work / "legacy.signature"):
+        if reusable_sample(output, config, beam, plan, signature):
             print(f"{output}: {config.events} verified events (cached)")
             return
         # 不同参数的运行使用独立目录；重试只需补齐当前版本损坏或缺失的分片。
@@ -88,14 +78,14 @@ def simulate_sample(name, config, binary, revision, pool):
                     continue
                 except (OSError, RuntimeError, ValueError) as error:
                     print(f"Regenerating {part}: {error}", flush=True)
-            tasks.append(pool.submit(run_partition, binary, beam, count, seed, config.geometry_file, config.physics_list, part))
+            tasks.append(pool.submit(run_partition, binary, beam, count, seed, config.config_file, config.physics_list, part))
         for task in tasks:
             task.result()
         with tempfile.TemporaryDirectory(dir=output.parent, prefix=f".{name}-") as temp:
             candidate = Path(temp) / output.name
             counts, seeds = zip(*plan)
             merge_parts(parts, candidate, list(counts), list(seeds), signature=signature)
-            check(candidate, config, beam, plan)
+            check(candidate, config, beam, plan, signature)
             candidate.replace(output)
         print(f"{output}: {config.events} verified events in {len(parts)} partitions")
 
@@ -137,7 +127,7 @@ def run(args):
         beam = config.samples[name]
         binary = (args.binary or config.build_dir / "sim-display-data").resolve()
         print(f"Event display: {name}, {beam.energy:g} GeV, seed {beam.seed}", flush=True)
-        os.execv(binary, [str(binary), "tracks", str(config.geometry_file), config.physics_list,
+        os.execv(binary, [str(binary), "tracks", str(config.config_file), config.physics_list,
                           str(beam.pdg), str(beam.energy), str(beam.seed), str(args.track_file)])
     if args.action == "verify":
         for name, beam in config.samples.items():

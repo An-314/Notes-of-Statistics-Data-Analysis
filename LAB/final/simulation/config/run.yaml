@@ -29,11 +29,11 @@ seed_stride: 1000000 # 第 i 批的种子为该束流的 seed + i × seed_stride
 # 相对目录以本 YAML 所在目录为起点。{events} 表示每组的事例数
 paths:
     output_dir: ../../runs/{events}/data
-    parts_dir: ../../runs/{events}/parts
+    parts_dir: ../build/runs/{events}/parts
     build_dir: ../build
-    gdml_file: ../docs/detector.gdml # 完整 Geant4 几何，由 make geometry 输出
-    model_pdf: ../docs/detector-model.pdf # make render 同时输出同名 PNG
-    shower_pdf: ../docs/shower-event.pdf # make shower 同时输出同名 PNG
+    gdml_file: ../build/geometry/detector.gdml # 完整 Geant4 几何，由 make geometry 输出
+    model_pdf: ../figures/detector-model.pdf # make render 同时输出同名 PNG
+    shower_pdf: ../figures/shower-event.pdf # make shower 同时输出同名 PNG
 
 # 每行定义一类入射束，并决定生成的 ROOT 文件名
 samples:

@@ -36,7 +36,7 @@ class RunConfig:
     parts_dir: Path
     build_dir: Path
     geometry: Geometry
-    geometry_file: Path
+    config_file: Path
     gdml_file: Path
     model_pdf: Path
     shower_pdf: Path
@@ -56,12 +56,10 @@ class ConfigLoader(yaml.SafeLoader):
         return result
 
 
-def check_fields(mapping, required, location, *, optional=()):
+def check_fields(mapping, required, location):
     """检查一个映射所需的字段是否齐全，指出拼写错误的字段。"""
-    if (not isinstance(mapping, dict) or not set(required) <= mapping.keys()
-            or not mapping.keys() <= set(required).union(optional)):
-        extra = f"; optional: {', '.join(optional)}" if optional else ""
-        raise ValueError(f"{location}: expected fields {', '.join(required)}{extra}")
+    if not isinstance(mapping, dict) or mapping.keys() != set(required):
+        raise ValueError(f"{location}: expected fields {', '.join(required)}")
 
 
 def positive_int(value, field):
@@ -76,17 +74,7 @@ def read_config(path, *, events=None, chunk_size=None, run_dir=None, output_dir=
     path = Path(path).resolve()
     with path.open(encoding="utf-8") as stream:
         data = yaml.load(stream, Loader=ConfigLoader)
-    # 旧版束流清单可沿用模块配置中的几何和目录；每个路径都相对于实际定义它的文件。
-    if not isinstance(data, dict):
-        raise ValueError(f"{path} must contain one configuration mapping")
-    geometry_file = path if "geometry" in data else DEFAULT_CONFIG
-    path_base = path.parent if "paths" in data else DEFAULT_CONFIG.parent
-    additions = ("geometry", "paths", "seed_stride", "physics_list")
-    if path != DEFAULT_CONFIG and any(name not in data for name in additions):
-        defaults = yaml.load(DEFAULT_CONFIG.read_text(encoding="utf-8"), Loader=ConfigLoader)
-        for name in additions:
-            data.setdefault(name, defaults[name])
-    check_fields(data, ("events", "chunk_size", "samples", *additions), path)
+    check_fields(data, ("events", "chunk_size", "samples", "geometry", "paths", "seed_stride", "physics_list"), path)
     physics_list = data["physics_list"]
     if not isinstance(physics_list, str) or not physics_list.strip() or "\0" in physics_list:
         raise ValueError("physics_list must be a Geant4 reference physics list name")
@@ -95,11 +83,10 @@ def read_config(path, *, events=None, chunk_size=None, run_dir=None, output_dir=
     chunk_size = positive_int(data["chunk_size"] if chunk_size is None else chunk_size, "chunk_size")
     stride = positive_int(data["seed_stride"], "seed_stride")
     paths = data["paths"]
-    check_fields(paths, ("output_dir", "parts_dir", "build_dir"), "paths",
-                 optional=("gdml_file", "model_pdf", "shower_pdf"))
+    check_fields(paths, ("output_dir", "parts_dir", "build_dir", "gdml_file", "model_pdf", "shower_pdf"), "paths")
     if any(not isinstance(value, str) or not value.strip() for value in paths.values()):
-        raise ValueError("paths must contain directory names")
-    dirs = {name: (path_base / value.format(events=events)).resolve() for name, value in paths.items()}
+        raise ValueError("paths must contain nonempty path names")
+    dirs = {name: (path.parent / value.format(events=events)).resolve() for name, value in paths.items()}
     if run_dir is not None:
         for key in ("output_dir", "parts_dir"):
             dirs[key] = Path(run_dir).resolve() / dirs[key].name
@@ -120,20 +107,17 @@ def read_config(path, *, events=None, chunk_size=None, run_dir=None, output_dir=
         if seed + stride * ((events - 1) // chunk_size) > INT_MAX:
             raise ValueError(f"{name}: final shard seed exceeds {INT_MAX}")
         samples[name] = Beam(pdg, float(energy), seed)
-    gdml = dirs.get("gdml_file", dirs["build_dir"] / "detector.gdml")
     return RunConfig(events, chunk_size, stride, physics_list, samples,
                      Path(output_dir).resolve() if output_dir else dirs["output_dir"],
                      Path(parts_dir).resolve() if parts_dir else dirs["parts_dir"],
-                     dirs["build_dir"], geometry, geometry_file,
-                     gdml, dirs.get("model_pdf", gdml.with_name(gdml.stem + "-model.pdf")),
-                     dirs.get("shower_pdf", gdml.with_name("shower-event.pdf")))
+                     dirs["build_dir"], geometry, path, dirs["gdml_file"], dirs["model_pdf"], dirs["shower_pdf"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     group = parser.add_mutually_exclusive_group()
-    for field in ("build_dir", "geometry_file", "gdml_file", "model_pdf", "shower_pdf"):
+    for field in ("build_dir", "gdml_file", "model_pdf", "shower_pdf"):
         group.add_argument("--" + field.replace("_", "-"), dest="path_field", action="store_const", const=field)
     args = parser.parse_args()
     try:

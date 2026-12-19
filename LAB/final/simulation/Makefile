@@ -2,8 +2,11 @@
 .DEFAULT_GOAL := simulate
 CONFIG ?= config/run.yaml
 PYTHON ?= python3
-export PYTHONPATH := $(abspath ..)$(if $(PYTHONPATH),:$(PYTHONPATH))
-BUILD_DIR ?= $(shell $(PYTHON) tools/config.py "$(CONFIG)" --build-dir)
+TYPST ?= typst
+export PYTHONDONTWRITEBYTECODE := 1
+# $(shell ...) 查询发生在 Make 自身，-B 同样避免在源码目录写 Python 缓存。
+read_path = $(shell $(PYTHON) -B tools/config.py "$(CONFIG)" $(1))
+BUILD_DIR ?= $(call read_path,--build-dir)
 export SIM_SOURCE := $(CURDIR)
 
 # 非登录终端可能没有读取 Geant4 软件包的环境设置。让子 Make 和输运进程
@@ -17,13 +20,13 @@ geant4_env = if test -r "$(G4_PROFILE)"; then . "$(G4_PROFILE)"; fi; \
                echo "找不到 $(G4_CONFIG)。请加载 Geant4 的环境，或通过 G4_CONFIG 指定其完整路径。" >&2; exit 1; };
 endif
 
-# 平时全部目录取自 run.yaml，旧调用可显式指定覆盖值。
+# 目录与分片参数取自 CONFIG；显式 Make 变量可为单次运行指定其他值。
 args = --config "$(CONFIG)" $(if $(OUT),--run-dir "$(OUT)") $(if $(DATA),--output-dir "$(DATA)") $(if $(PARTS),--parts-dir "$(PARTS)") \
        $(if $(EVENTS),--events "$(EVENTS)") $(if $(CHUNK_SIZE),--chunk-size "$(CHUNK_SIZE)")
 # Make 的 -jN 对应同时运行的独立 Geant4 进程数。
 jobs = $(or $(patsubst -j%,%,$(filter -j%,$(MAKEFLAGS))),1)
 
-.PHONY: all simulate build editor verify smoke env geometry render shower build-display-data
+.PHONY: all simulate build editor verify smoke env geometry render shower diagrams figures build-display-data
 all: simulate
 simulate: build
 	@$(geant4_env) $(PYTHON) tools/sample.py simulate $(args) --binary "$(BUILD_DIR)/shashlik" --jobs "$(jobs)"
@@ -35,13 +38,26 @@ build-display-data: $(if $(filter all simulate build smoke,$(MAKECMDGOALS)),buil
 build build-display-data:
 	+@$(geant4_env) test -n "$(BUILD_DIR)" && mkdir -p "$(BUILD_DIR)" && $(MAKE) -C "$(BUILD_DIR)" -f "$(CURDIR)/build.mk" $(program)
 
-geometry_yaml = $(shell $(PYTHON) tools/config.py "$(CONFIG)" --geometry-file)
-GDML_FILE ?= $(shell $(PYTHON) tools/config.py "$(CONFIG)" --gdml-file)
-RENDER_PDF ?= $(shell $(PYTHON) tools/config.py "$(CONFIG)" --model-pdf)
-SHOWER_PDF ?= $(shell $(PYTHON) tools/config.py "$(CONFIG)" --shower-pdf)
+GDML_FILE ?= $(call read_path,--gdml-file)
+RENDER_PDF ?= $(call read_path,--model-pdf)
+SHOWER_PDF ?= $(call read_path,--shower-pdf)
+
+# 框图与几何剖面共用出图目录。PNG 预览仅用于 README 内嵌的两张框图。
+diagrams:
+	@set -eu; out=$$(dirname -- "$(RENDER_PDF)"); mkdir -p "$$out"; \
+	  for name in detector-hierarchy action-flow sample-dispatch; do \
+	    "$(TYPST)" compile --root . --input "run-yaml=$$(cat -- "$(CONFIG)")" \
+	      $(if $(SAMPLE),--input "sample=$(SAMPLE)") "vis/$$name.typ" "$$out/$$name.pdf"; \
+	  done; \
+	  for name in detector-hierarchy action-flow; do \
+	    pdftoppm -png -singlefile -scale-to 1500 "$$out/$$name.pdf" "$$out/$$name"; \
+	  done
+
+# 原生 Geant4 的静态参考图随项目保存。其余五张图由当前配置生成。
+figures: diagrams render shower
 
 geometry: build-display-data
-	@$(geant4_env) "$(BUILD_DIR)/sim-display-data" geometry "$(geometry_yaml)" "$(GDML_FILE)"
+	@$(geant4_env) "$(BUILD_DIR)/sim-display-data" geometry "$(CONFIG)" "$(GDML_FILE)"
 
 render: geometry
 	$(PYTHON) vis/render_geometry.py "$(GDML_FILE)" "$(RENDER_PDF)" --with-png

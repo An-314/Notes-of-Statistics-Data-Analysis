@@ -5,7 +5,20 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import ROOT
-from .legacy import legacy_geometry
+
+
+# Simulation writes these geometry leaves and file-level TNamed materials for every beam.
+GEOMETRY_BRANCHES = (
+    "cells_per_side", "ecal_layers", "pitch_mm", "tile_gap_mm",
+    "spd_thickness_mm", "converter_thickness_mm", "ps_thickness_mm",
+    "spd_converter_gap_mm", "converter_ps_gap_mm", "ps_ecal_gap_mm",
+    "absorber_thickness_mm", "scintillator_thickness_mm",
+    "source_distance_mm", "cone_half_angle_rad", "world_width_mm", "world_end_margin_mm",
+    "spd_front_mm", "converter_front_mm", "ps_front_mm", "ecal_front_mm", "length_mm",
+)
+MATERIAL_NAMES = ("world_material", "absorber_material", "scintillator_material")
+# Reconstruction adds its own clustering window and the reference plane for positions.
+RECONSTRUCTION_GEOMETRY = {*GEOMETRY_BRANCHES, *MATERIAL_NAMES, "window_radius_cells", "plane_z_mm"}
 
 
 def read_tree(path, tree_name, branches):
@@ -54,41 +67,20 @@ def read_metadata(path):
         metadata = source.Get("calibration_json")
         if not metadata or not metadata.InheritsFrom("TNamed"):
             raise ValueError(f"{path}: missing reconstruction metadata")
-        return json.loads(metadata.GetTitle())
-
-
-def compatible_geometry(first, second):
-    """比较写入数据的几何与重建约定，允许使用原课程文件中未逐项记录的旧格式。"""
-    faces = {"pitch_mm", "tile_gap_mm", "length_mm", "spd_front_mm", "converter_front_mm",
-             "ps_front_mm", "ecal_front_mm", "plane_z_mm"}
-    if not (faces <= first.keys() and faces <= second.keys()):
-        return False
-
-    def expand(record):
-        # 早期 ROOT 只记载格距与各层前表面，以下是旧文件格式的固定约定。
-        # 新格式所有物理参数从文件读取，校准和比较都不依赖磁盘上的模拟配置。
-        record = dict(record)
-        if "ecal_layers" not in record:
-            for key, value in legacy_geometry().items():
-                record.setdefault(key, value)
-            for gap, upstream, downstream in (("spd_converter", "spd", "converter"),
-                                              ("converter_ps", "converter", "ps"),
-                                              ("ps_ecal", "ps", "ecal")):
-                record[f"{gap}_gap_mm"] = (record[f"{downstream}_front_mm"] -
-                                           record[f"{upstream}_front_mm"] -
-                                           record[f"{upstream}_thickness_mm"])
+        record = json.loads(metadata.GetTitle())
+        missing = RECONSTRUCTION_GEOMETRY - record["geometry"].keys()
+        if missing:
+            raise ValueError(f"{path}: missing geometry fields {', '.join(sorted(missing))}")
         return record
 
-    a, b = expand(first), expand(second)
-    if a.keys() != b.keys():
+
+def same_geometry(first, second):
+    """Compare the stored detector and clustering parameters, with a tolerance for rounded lengths."""
+    if first.keys() != RECONSTRUCTION_GEOMETRY or second.keys() != RECONSTRUCTION_GEOMETRY:
         return False
-    for name, value in a.items():
-        if isinstance(value, str) or isinstance(b[name], str):
-            if value != b[name]:
-                return False
-        elif not np.isclose(value, b[name], rtol=0, atol=1e-8):
-            return False
-    return True
+    numeric_fields = RECONSTRUCTION_GEOMETRY.difference(MATERIAL_NAMES)
+    return (all(first[name] == second[name] for name in MATERIAL_NAMES)
+            and all(np.isclose(first[name], second[name], rtol=0, atol=1e-8) for name in numeric_fields))
 
 
 def write_json(path, payload):

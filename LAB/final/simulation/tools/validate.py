@@ -36,24 +36,14 @@ def leaves(tree, names, leaf_type, size=1):
 
 
 def check_geometry(file, count, seed, model):
-    """将 ROOT 几何记录与本次清单比较，兼容仅保存前表面、格距和世界材料的旧文件。"""
+    """逐项对照 ROOT 中的几何尺寸、材料和模拟配置。"""
     tree = get_tree(file, "geometry", 1)
-    lengths = {"pitch_mm": model.pitch_mm, "tile_gap_mm": model.tile_gap_mm, **model.faces()}
+    lengths = model.faces()
     integers = {"requested": count, "seed": seed}
-    materials = {"world_material": model.world_material}
-
-    if tree.GetLeaf("cells_per_side"):
-        typed_fields = {str: materials, int: integers, float: lengths}
-        for field in fields(model):
-            typed_fields[field.type][field.name] = getattr(model, field.name)
-    else:
-        from shared.legacy import legacy_geometry
-        dimensions = legacy_geometry()
-        if any(tree.GetLeaf(k) for k in dimensions if k.endswith("_mm")):
-            raise ValueError("incomplete geometry metadata")
-        for key, old_value in dimensions.items():
-            if hasattr(model, key) and key not in materials and getattr(model, key) != old_value:
-                raise ValueError(f"v1 ROOT geometry.{key} is fixed to {old_value}")
+    materials = {}
+    typed_fields = {str: materials, int: integers, float: lengths}
+    for field in fields(model):
+        typed_fields[field.type][field.name] = getattr(model, field.name)
 
     floats = leaves(tree, lengths, "Double_t")
     ints = leaves(tree, integers, "Int_t")
@@ -85,8 +75,8 @@ def check_shards(file, expected_parts):
         first += count
 
 
-def validate(path: Path, pdg: int, energy: float, count: int, seed: int, *, expected_parts=None,
-             expected_geometry: Geometry | None = None, expected_physics: str | None = None):
+def validate(path: Path, pdg: int, energy: float, count: int, seed: int, *,
+             expected_geometry: Geometry, expected_physics: str, expected_parts=None, expected_signature=None):
     """核对几何并逐事例检查编号、入射真值和逐格读数。energy 是束流动能（GeV）。
 
     合并样本还可传入预期的分片清单。返回总事例数和 PS 或 ECAL 有信号的事例数。
@@ -99,15 +89,17 @@ def validate(path: Path, pdg: int, energy: float, count: int, seed: int, *, expe
     with ROOT.TFile.Open(str(path), "READ") as file:
         if file.IsZombie() or file.TestBit(ROOT.TFile.kRecovered):
             raise ValueError(f"{path}: damaged or recovered ROOT file")
-        if expected_geometry is None or expected_physics is None:
-            defaults = read_config(DEFAULT_CONFIG)
-            expected_geometry = expected_geometry or defaults.geometry
-            expected_physics = expected_physics or defaults.physics_list
         physics = file.Get("physics_list")
         if not physics or physics.GetTitle() != expected_physics:
             raise ValueError(f"physics_list: expected {expected_physics}, found {physics.GetTitle() if physics else 'missing'}")
         model = expected_geometry
         check_geometry(file, count, seed, model)
+        if expected_parts is not None or file.GetKey("shards"):
+            signature = file.Get("transport_signature")
+            if not signature or not signature.GetTitle():
+                raise ValueError(f"{path}: missing transport_signature")
+            if expected_signature is not None and signature.GetTitle() != expected_signature:
+                raise ValueError(f"{path}: transport_signature differs from the current run")
         if expected_parts is not None:
             check_shards(file, expected_parts)
         tree = get_tree(file, "events", count)
@@ -157,17 +149,18 @@ def validate(path: Path, pdg: int, energy: float, count: int, seed: int, *, expe
 
 
 if __name__ == "__main__":
-    # 直接运行此脚本时也能读取相邻 shared 目录中的 v1 ROOT 格式定义。
-    sys.path.append(str(Path(__file__).resolve().parents[2]))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("pdg", type=int)
     parser.add_argument("energy", type=float, help="primary kinetic energy [GeV]")
     parser.add_argument("count", type=int)
     parser.add_argument("seed", type=int)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     args = parser.parse_args()
     try:
-        result = validate(args.file, args.pdg, args.energy, args.count, args.seed)
+        config = read_config(args.config)
+        result = validate(args.file, args.pdg, args.energy, args.count, args.seed,
+                          expected_geometry=config.geometry, expected_physics=config.physics_list)
     except (OSError, ValueError, RuntimeError) as error:
         sys.exit(f"Validation failed: {error}")
     print(f"{args.file.name}: {result['events']} events, PDG {args.pdg}, "

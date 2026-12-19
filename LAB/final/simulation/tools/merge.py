@@ -7,13 +7,7 @@ from pathlib import Path
 import ROOT
 
 
-MODEL_KEYS = ("world_material", "physics_list", "geant4_version")
-MATERIAL_KEYS = ("absorber_material", "scintillator_material")
-
-
-def model_keys(source):
-    """早期文件只保存世界材料，新格式同时记录吸收体和闪烁体材料。"""
-    return MODEL_KEYS + tuple(key for key in MATERIAL_KEYS if source.GetKey(key))
+MODEL_KEYS = ("world_material", "absorber_material", "scintillator_material", "physics_list", "geant4_version")
 
 
 def shard_signature(path, count, seed):
@@ -32,7 +26,7 @@ def shard_signature(path, count, seed):
         dimensions = {leaf.GetName(): leaf.GetValue() for leaf in geo.GetListOfLeaves()
                       if leaf.GetName() not in ("requested", "seed")}
         physics = {}
-        for key in model_keys(source):
+        for key in MODEL_KEYS:
             obj = source.Get(key)
             if not obj:
                 raise ValueError(f"{path}: missing {key}")
@@ -57,7 +51,7 @@ def write_metadata(output, first, counts, seeds):
         if not geo or geo.Branch("requested", total, "requested/I").Fill() < 0:
             raise OSError("could not set the merged sample count")
         write_tree(geo)
-        for key in model_keys(source):
+        for key in MODEL_KEYS:
             if source.Get(key).Write() <= 0:
                 raise OSError(f"could not write {key}")
     output.cd()
@@ -74,7 +68,7 @@ def write_metadata(output, first, counts, seeds):
     write_tree(manifest)
 
 
-def merge_parts(parts: list[Path], destination: Path, expected_counts: list[int], seeds: list[int], *, signature=None):
+def merge_parts(parts: list[Path], destination: Path, expected_counts: list[int], seeds: list[int], *, signature: str):
     """按 parts 顺序合并束流与模型一致的分片，写入新 ROOT 文件，保留各批输运产生的读数。"""
     if not parts or len(parts) != len(expected_counts) or len(parts) != len(seeds):
         raise ValueError("a count and seed are required for each shard")
@@ -116,7 +110,7 @@ def merge_parts(parts: list[Path], destination: Path, expected_counts: list[int]
                     raise OSError(f"could not set event ID {i}")
             write_tree(events)
             write_metadata(output, parts[0], expected_counts, seeds)
-            if signature and ROOT.TNamed("transport_signature", signature).Write() <= 0:
+            if ROOT.TNamed("transport_signature", signature).Write() <= 0:
                 raise OSError("could not write the transport signature")
         if output.TestBit(ROOT.TFile.kWriteError):
             raise OSError("ROOT failed to finish the merged file")

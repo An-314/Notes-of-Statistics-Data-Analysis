@@ -7,3 +7,10 @@
 #let light = rgb("#fafaff")
 #let gray = rgb("#655471")
 #let muted = rgb("#513f60")
+
+// Make 把所选 YAML 传给 Typst，直接编辑/编译单图时读取模块默认配置。
+#let run-config() = if "run-yaml" in sys.inputs {
+  yaml(bytes(sys.inputs.at("run-yaml")))
+} else {
+  yaml("../config/run.yaml")
+}
