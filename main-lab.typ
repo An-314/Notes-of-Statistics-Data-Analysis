@@ -35,3 +35,5 @@
 #include "chap9-lab.typ"
 
 #include "chap10-lab.typ"
+
+#include "chap11-lab.typ"
