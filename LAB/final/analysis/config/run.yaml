@@ -1,0 +1,47 @@
+# 目录相对本配置文件。样本文件相对 inputs，报告和图分别相对 results 和 figures。
+paths:
+  inputs: ../../runs/2000/reconstruction
+  results: ../../runs/2000/results
+  figures: ../../runs/2000/figures
+
+pid:
+  kinetic_GeV: 50
+  samples:
+    gamma: gamma_50.root
+    electron: electron_50.root
+    piplus: piplus_50.root
+  split_seed: 50703
+  training_fraction: 0.5
+  # SPD 同时扫描等间距阈值和训练集分位数。PS、ECAL 分别扫描自身的分位数。
+  scan:
+    spd_grid_MeV: [0, 4]
+    spd_grid_points: 81
+    spd_quantiles: 61
+    em_quantiles: 41
+    spd_tiebreak_MeV: 1.3
+  outputs:
+    report: pid.json
+    matrix: pid_matrix.png
+    signals: pid_signals.png
+
+pi0:
+  sample: pi0_10.root
+  kinetic_GeV: 10
+  min_shower_GeV: 1.0
+  efficiency_thresholds_GeV: [0.0, 0.25, 0.5, 1.0]
+  min_energy_bin_GeV: 0.25
+  # 图和拟合使用相同的 bin 宽，边界均为 MeV。
+  mass_bin_MeV: 2
+  plot_range_MeV: [1, 301]
+  fit:
+    range_MeV: [75, 205]
+    mean_bounds_MeV: [80, 195]
+    sigma_bounds_MeV: [0.5, 50]
+    initial_mean_MeV: 135
+    initial_sigma_MeV: 10
+    min_events: 40
+  outputs:
+    report: pi0.json
+    spectrum: pi0_mass.png
+    event: pi0_event.png
+    min_energy: pi0_min_energy.png
