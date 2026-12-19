@@ -1,0 +1,283 @@
+{
+  "kinetic_GeV": 10,
+  "generated": 2000,
+  "selected_event_display_available": true,
+  "stage_counts_exclusive": {
+    "no_two_seeds": 1,
+    "nonpositive_calibrated_energy": 0,
+    "nonfinite_mass": 0,
+    "low_shower_energy": 442,
+    "reconstructed": 1557
+  },
+  "efficiency_all_generated": {
+    "numerator": 1557,
+    "denominator": 2000,
+    "fraction": 0.7785,
+    "interval_68": [
+      0.7690766848274541,
+      0.7876449543529557
+    ]
+  },
+  "positive_candidates_all_generated": {
+    "numerator": 1999,
+    "denominator": 2000,
+    "fraction": 0.9995,
+    "interval_68": [
+      0.9986917489457338,
+      0.9998090006794539
+    ]
+  },
+  "efficiency_by_min_each_GeV": {
+    "0.0": {
+      "numerator": 1999,
+      "denominator": 2000,
+      "fraction": 0.9995,
+      "interval_68": [
+        0.9986917489457338,
+        0.9998090006794539
+      ]
+    },
+    "0.25": {
+      "numerator": 1633,
+      "denominator": 2000,
+      "fraction": 0.8165,
+      "interval_68": [
+        0.8076872664263846,
+        0.82499639174453
+      ]
+    },
+    "0.5": {
+      "numerator": 1621,
+      "denominator": 2000,
+      "fraction": 0.8105,
+      "interval_68": [
+        0.8015823750054721,
+        0.8191072801669418
+      ]
+    },
+    "1.0": {
+      "numerator": 1557,
+      "denominator": 2000,
+      "fraction": 0.7785,
+      "interval_68": [
+        0.7690766848274541,
+        0.7876449543529557
+      ]
+    }
+  },
+  "mass_fits_by_min_each_GeV": {
+    "0.0": {
+      "selected": 1999,
+      "peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1627,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 131.7531149271675,
+        "sigma_MeV": 8.677520861688341,
+        "sigma_over_mean": 0.06586197879636647,
+        "gaussian_fraction_in_fit_range": 0.9800883750764416,
+        "multinomial_deviance": 112.25267105908367,
+        "mu_stat_MeV": 0.22182413545382426,
+        "sigma_stat_MeV": 0.16669456993714904,
+        "sigma_over_mean_stat": 0.001270054030749083,
+        "errors_conditional_on_signal_fraction": false
+      },
+      "position_corrected_peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1627,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 132.72151340246688,
+        "sigma_MeV": 5.824552109931355,
+        "sigma_over_mean": 0.04388551607506832,
+        "gaussian_fraction_in_fit_range": 0.9684362765878752,
+        "multinomial_deviance": 122.94782142184556,
+        "mu_stat_MeV": 0.15035505081238068,
+        "sigma_stat_MeV": 0.11250655096002452,
+        "sigma_over_mean_stat": 0.0008491455330445352,
+        "errors_conditional_on_signal_fraction": false
+      }
+    },
+    "0.25": {
+      "selected": 1633,
+      "peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1627,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 131.7531149271675,
+        "sigma_MeV": 8.677520861688341,
+        "sigma_over_mean": 0.06586197879636647,
+        "gaussian_fraction_in_fit_range": 0.9800883750764416,
+        "multinomial_deviance": 112.25267105908367,
+        "mu_stat_MeV": 0.22182413545382426,
+        "sigma_stat_MeV": 0.16669456993714904,
+        "sigma_over_mean_stat": 0.001270054030749083,
+        "errors_conditional_on_signal_fraction": false
+      },
+      "position_corrected_peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1627,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 132.72151340246688,
+        "sigma_MeV": 5.824552109931355,
+        "sigma_over_mean": 0.04388551607506832,
+        "gaussian_fraction_in_fit_range": 0.9684362765878752,
+        "multinomial_deviance": 122.94782142184556,
+        "mu_stat_MeV": 0.15035505081238068,
+        "sigma_stat_MeV": 0.11250655096002452,
+        "sigma_over_mean_stat": 0.0008491455330445352,
+        "errors_conditional_on_signal_fraction": false
+      }
+    },
+    "0.5": {
+      "selected": 1621,
+      "peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1619,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 131.77669664570485,
+        "sigma_MeV": 8.693835772303753,
+        "sigma_over_mean": 0.06597399990741931,
+        "gaussian_fraction_in_fit_range": 0.9870360800708929,
+        "multinomial_deviance": 100.62710469277381,
+        "mu_stat_MeV": 0.22084573736158797,
+        "sigma_stat_MeV": 0.16400286753780718,
+        "sigma_over_mean_stat": 0.001249453091904409,
+        "errors_conditional_on_signal_fraction": false
+      },
+      "position_corrected_peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1619,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 132.71760263139842,
+        "sigma_MeV": 5.8421309389022795,
+        "sigma_over_mean": 0.044019262125521125,
+        "gaussian_fraction_in_fit_range": 0.9750779318834842,
+        "multinomial_deviance": 112.23142683523021,
+        "mu_stat_MeV": 0.15016902290137119,
+        "sigma_stat_MeV": 0.11166881509720701,
+        "sigma_over_mean_stat": 0.0008428745991866225,
+        "errors_conditional_on_signal_fraction": false
+      }
+    },
+    "1.0": {
+      "selected": 1557,
+      "peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1555,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 132.111286509155,
+        "sigma_MeV": 8.453563186302805,
+        "sigma_over_mean": 0.0639881982052835,
+        "gaussian_fraction_in_fit_range": 0.9970036519698562,
+        "multinomial_deviance": 86.38670116061702,
+        "mu_stat_MeV": 0.21605631240205078,
+        "sigma_stat_MeV": 0.15615618530550007,
+        "sigma_over_mean_stat": 0.0011866282218411376,
+        "errors_conditional_on_signal_fraction": false
+      },
+      "position_corrected_peak": {
+        "fit_range_MeV": [
+          75.0,
+          205.0
+        ],
+        "events_in_fit_range": 1556,
+        "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+        "status": "ok",
+        "mean_MeV": 132.8918439030605,
+        "sigma_MeV": 5.710494875161956,
+        "sigma_over_mean": 0.04297099586734264,
+        "gaussian_fraction_in_fit_range": 0.9959330156241857,
+        "multinomial_deviance": 45.65639875650078,
+        "mu_stat_MeV": 0.14634565225921406,
+        "sigma_stat_MeV": 0.10559947503078128,
+        "sigma_over_mean_stat": 0.0007960349932178089,
+        "errors_conditional_on_signal_fraction": false
+      }
+    }
+  },
+  "two_seeds_fraction": {
+    "numerator": 1999,
+    "denominator": 2000,
+    "fraction": 0.9995,
+    "interval_68": [
+      0.9986917489457338,
+      0.9998090006794539
+    ]
+  },
+  "mass_window_used_for_efficiency": false,
+  "min_each_calibrated_shower_GeV": 1.0,
+  "selection_note": "Both calibrated showers must have at least 1 GeV; the loosest row can include fake second peaks.",
+  "pitch_mm": 40.4,
+  "effective_global_z_mm": 12.5,
+  "ecal_front_mm": -162.5,
+  "energy_calibration": {
+    "a": 6.041914550702103,
+    "b_GeV": 0.02148806627093521
+  },
+  "peak": {
+    "fit_range_MeV": [
+      75.0,
+      205.0
+    ],
+    "events_in_fit_range": 1555,
+    "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+    "status": "ok",
+    "mean_MeV": 132.111286509155,
+    "sigma_MeV": 8.453563186302805,
+    "sigma_over_mean": 0.0639881982052835,
+    "gaussian_fraction_in_fit_range": 0.9970036519698562,
+    "multinomial_deviance": 86.38670116061702,
+    "mu_stat_MeV": 0.21605631240205078,
+    "sigma_stat_MeV": 0.15615618530550007,
+    "sigma_over_mean_stat": 0.0011866282218411376,
+    "errors_conditional_on_signal_fraction": false
+  },
+  "position_corrected_peak": {
+    "fit_range_MeV": [
+      75.0,
+      205.0
+    ],
+    "events_in_fit_range": 1556,
+    "model": "binned multinomial Gaussian + uniform, integrated over each bin",
+    "status": "ok",
+    "mean_MeV": 132.8918439030605,
+    "sigma_MeV": 5.710494875161956,
+    "sigma_over_mean": 0.04297099586734264,
+    "gaussian_fraction_in_fit_range": 0.9959330156241857,
+    "multinomial_deviance": 45.65639875650078,
+    "mu_stat_MeV": 0.14634565225921406,
+    "sigma_stat_MeV": 0.10559947503078128,
+    "sigma_over_mean_stat": 0.0007960349932178089,
+    "errors_conditional_on_signal_fraction": false
+  },
+  "median_MeV": 131.18149689759852,
+  "central68_halfwidth_MeV": 8.759763726699944
+}

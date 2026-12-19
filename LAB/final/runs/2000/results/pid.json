@@ -1,0 +1,174 @@
+{
+  "kinetic_GeV": 50,
+  "order": [
+    "gamma",
+    "electron",
+    "piplus"
+  ],
+  "rule": "EM when PS > cut OR ECAL > cut; among EM, classify as electron when any SPD pad > cut",
+  "zero_signal_policy": "All events are classified. With zero PS and ECAL signals the rule predicts piplus.",
+  "cuts": {
+    "spd_MeV": 2.25,
+    "ps_MeV": 619.8053962859381,
+    "ecal_GeV": 6.284483598135915
+  },
+  "split_seed": 50703,
+  "training_counts": [
+    1000,
+    1000,
+    1000
+  ],
+  "heldout_counts": [
+    1000,
+    1000,
+    1000
+  ],
+  "heldout_all_three_features_zero_by_class": [
+    0,
+    0,
+    0
+  ],
+  "training_macro_recall": 0.9740000000000001,
+  "heldout_macro_recall": 0.975,
+  "spd_only_heldout": {
+    "order": [
+      "gamma",
+      "electron"
+    ],
+    "threshold_MeV": 2.25,
+    "counts_true_rows_pred_columns": [
+      [
+        947,
+        53
+      ],
+      [
+        2,
+        998
+      ]
+    ],
+    "macro_recall": 0.9724999999999999
+  },
+  "counts_true_rows_pred_columns": [
+    [
+      946,
+      53,
+      1
+    ],
+    [
+      2,
+      998,
+      0
+    ],
+    [
+      1,
+      18,
+      981
+    ]
+  ],
+  "rates_true_rows_pred_columns": [
+    [
+      0.946,
+      0.053,
+      0.001
+    ],
+    [
+      0.002,
+      0.998,
+      0.0
+    ],
+    [
+      0.001,
+      0.018,
+      0.981
+    ]
+  ],
+  "per_class": {
+    "gamma": {
+      "efficiency": {
+        "numerator": 946,
+        "denominator": 1000,
+        "fraction": 0.946,
+        "interval_68": [
+          0.9383968282276447,
+          0.9527120628812464
+        ]
+      },
+      "misidentified": {
+        "numerator": 54,
+        "denominator": 1000,
+        "fraction": 0.054,
+        "interval_68": [
+          0.04728793711875356,
+          0.06160317177235535
+        ]
+      },
+      "false_positive_among_other_truth": {
+        "numerator": 3,
+        "denominator": 2000,
+        "fraction": 0.0015,
+        "interval_68": [
+          0.0008488120290029888,
+          0.00264943884555973
+        ]
+      }
+    },
+    "electron": {
+      "efficiency": {
+        "numerator": 998,
+        "denominator": 1000,
+        "fraction": 0.998,
+        "interval_68": [
+          0.9960053285978554,
+          0.9989996664071397
+        ]
+      },
+      "misidentified": {
+        "numerator": 2,
+        "denominator": 1000,
+        "fraction": 0.002,
+        "interval_68": [
+          0.0010003335928604007,
+          0.003994671402144595
+        ]
+      },
+      "false_positive_among_other_truth": {
+        "numerator": 71,
+        "denominator": 2000,
+        "fraction": 0.0355,
+        "interval_68": [
+          0.031589042635077884,
+          0.03987522523098908
+        ]
+      }
+    },
+    "piplus": {
+      "efficiency": {
+        "numerator": 981,
+        "denominator": 1000,
+        "fraction": 0.981,
+        "interval_68": [
+          0.9761776746058614,
+          0.9848612864330998
+        ]
+      },
+      "misidentified": {
+        "numerator": 19,
+        "denominator": 1000,
+        "fraction": 0.019,
+        "interval_68": [
+          0.01513871356690032,
+          0.023822325394138647
+        ]
+      },
+      "false_positive_among_other_truth": {
+        "numerator": 1,
+        "denominator": 2000,
+        "fraction": 0.0005,
+        "interval_68": [
+          0.00019099932054623102,
+          0.001308251054266363
+        ]
+      }
+    }
+  }
+}
