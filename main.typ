@@ -30,3 +30,7 @@
 #include "chap8.typ"
 
 #include "chap9.typ"
+
+#include "chap10.typ"
+
+#include "chap11.typ"
