@@ -1,0 +1,29 @@
+# run_dir 相对于本文件；下列输入和输出路径相对于 run_dir，亦可指定绝对路径。
+paths:
+  run_dir: ../../runs/2000
+  raw_dir: data
+  events_dir: reconstruction
+  calibration: reconstruction/calibration.json
+  report: results/photon.json
+  figures_dir: figures
+
+# 各图相对于 figures_dir。每个 PNG 同时输出同名的矢量 PDF。
+figures:
+  energy: photon_energy.png
+  position: photon_position.png
+  response: photon_response.png
+  position_calibration: photon_position_calibration.png
+  energy_comparison: photon_energy_before_after.png
+  position_comparison: photon_position_before_after.png
+
+# 样本名对应 ROOT 文件名（去掉 .root）。从每个输入文件的束流真值读取实际能量。
+samples:
+  calibration_photons: [gamma_1, gamma_2, gamma_5, gamma_10, gamma_50, gamma_100, gamma_200, gamma_300]
+  additional: [electron_50, piplus_50, pi0_10]
+  comparison_photon: gamma_50  # 前后对照直方图取自这一档的独立测试事例
+
+# 种子格两侧各延伸一格，即 3×3 窗口。深度从 ECAL 入射面沿 +z 计量。
+clustering:
+  window_radius_cells: 1
+  reference_depth_mm: 175
+  position_harmonics: 3
