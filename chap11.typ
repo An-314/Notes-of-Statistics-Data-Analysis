@@ -2,7 +2,6 @@
 
 // 第11讲-解谱法，第1–3页。以下页码均指 2026-12-13 版。
 #pagebreak(weak: true)
-#show heading: it => block(sticky: true, it)
 
 = 解谱法
 
@@ -10,7 +9,8 @@
 
 #figure(
   grid(
-    columns: (1fr, 1fr, 1fr), gutter: 0.6em,
+    columns: (1fr, 1fr, 1fr),
+    gutter: 0.6em,
     image("pic/chap11/pulse-true.png", width: 100%),
     image("pic/chap11/resolution.png", width: 100%),
     image("pic/chap11/pulse-smeared.png", width: 100%),
@@ -43,12 +43,14 @@ $
 若已知 $f_"true" (y;bold(theta))$ 的函数形式，可以把它代入上式，用极大似然法估计少数参数 $bold(theta)$。当我们不愿预设峰的数目、位置和形状时，可以先指定分箱，把各箱的期望事例数作为待估参数。
 
 #grid(
-  columns: (1.32fr, 1fr), gutter: 1em, align: center + horizon,
+  columns: (1.32fr, 1fr),
+  gutter: 1em,
+  align: center + horizon,
   [
     设真实空间分成 $M$ 个区间 $B_j$，产生的信号总数的期望为 $mu_"tot"$，则
     $
-      p_j &= integral_(B_j) f_"true" (y) dif y, \
-      mu_j &= mu_"tot" p_j, quad sum_(j=1)^M mu_j=mu_"tot"
+       p_j & = integral_(B_j) f_"true" (y) dif y, \
+      mu_j & = mu_"tot" p_j, quad sum_(j=1)^M mu_j=mu_"tot"
     $
     若同时估计总量与形状，共有 $M$ 个参数。若只估计概率 $p_j$，归一化条件留下 $M-1$ 个独立的形状参数。
   ],
@@ -78,9 +80,10 @@ $
 
 #figure(
   grid(
-    columns: (0.9fr, 1fr), gutter: 0.7em, align: center + horizon,
-    image("pic/chap11/double-true.png", width: 100%),
-    image("pic/chap11/double-measured.png", width: 100%),
+    columns: (0.9fr, 1fr),
+    gutter: 0.7em,
+    align: center + horizon,
+    image("pic/chap11/double-true.png", width: 100%), image("pic/chap11/double-measured.png", width: 100%),
   ),
   caption: [左图是真实双峰谱 $bold(mu)$，右图是观测期望 $bold(nu)$ 和一次实验的计数 $bold(n)$。两峰之间的谷被填高，来自相邻箱的事例迁移。两条观测曲线间的差异来自统计涨落。],
 )
@@ -99,7 +102,7 @@ $
 实际用 Monte Carlo 模拟得到 $R_(i j)$ 时，分母为在 $B_j$ 内产生的信号数，分子为其中通过选择且重建在 $A_i$ 内的数目。分母包括漏掉的事例。若只在通过选择的事例中求比例，得到的是给定已被记录时的迁移概率，还要乘以 $epsilon_j$。对 $p_j>0$ 的箱，准确的分箱平均为
 $
   R_(i j)=1/p_j integral_(B_j) f_"true" (y)
-    (integral_(A_i) R(x|y) dif x) dif y
+  (integral_(A_i) R(x|y) dif x) dif y
 $
 这说明探测器本身即使已校准，有限箱宽下的响应矩阵也可能依赖模拟中各箱内部的谱形。可改变模拟谱的权重，检查这种依赖对结果的影响。
 
@@ -110,8 +113,8 @@ $
 
 对独立的 Poisson 计数，省略与 $bold(mu)$ 无关的项，有
 $
-  P(n_i;nu_i) &= (nu_i^(n_i))/(n_i !) e^(-nu_i), \
-  ell(bold(mu)) &= ln L(bold(mu)) = sum_(i=1)^N (n_i ln nu_i-nu_i)
+    P(n_i;nu_i) & = (nu_i^(n_i))/(n_i !) e^(-nu_i), \
+  ell(bold(mu)) & = ln L(bold(mu)) = sum_(i=1)^N (n_i ln nu_i-nu_i)
 $
 若可用多元 Gauss 近似，且计数协方差矩阵 $V$ 已知、固定并可逆，则
 $
@@ -135,8 +138,8 @@ $
 
 对于未截断的线性反解，期望与协方差可以精确地写出
 $
-  E[hat(bold(mu))] &= R^(-1)(bold(nu)-bold(beta))=bold(mu), \
-  U="Cov"(hat(bold(mu))) &= R^(-1) V (R^(-1))^TT
+        E[hat(bold(mu))] & = R^(-1)(bold(nu)-bold(beta))=bold(mu), \
+  U="Cov"(hat(bold(mu))) & = R^(-1) V (R^(-1))^TT
 $
 当 $V_(i k)=delta_(i k) nu_i$ 时，
 $
@@ -144,10 +147,8 @@ $
 $
 这正是第六章中信息不等式取等号的一个例子。对 $nu_i>0$ 的内部点，
 $
-  (partial ell)/(partial mu_j)
-  &=sum_i R_(i j) (n_i/nu_i-1), \
-  I_(j l)=-E[(partial^2 ell)/(partial mu_j partial mu_l)]
-  &=sum_i (R_(i j) R_(i l))/nu_i
+                             (partial ell)/(partial mu_j) & =sum_i R_(i j) (n_i/nu_i-1), \
+  I_(j l)=-E[(partial^2 ell)/(partial mu_j partial mu_l)] & =sum_i (R_(i j) R_(i l))/nu_i
 $
 从而 $I=R^TT V^(-1) R$，直接求逆得 $I^(-1)=U$。这里达到 Rao–Cramér–Fréchet 下界的是上述特定模型中的无偏反解。若探测器对某种谱形变化极不敏感，该方向的信息很小，连无偏估计的方差下界也会很大。
 
@@ -163,7 +164,9 @@ $
 
 #figure(
   grid(
-    columns: (1fr, auto, 1fr), gutter: 1em, align: center + horizon,
+    columns: (1fr, auto, 1fr),
+    gutter: 1em,
+    align: center + horizon,
     image("pic/chap11/fine-true.png", width: 79%),
     [$arrow.r.long^R$],
     image("pic/chap11/fine-measured.png", width: 79%),
@@ -174,17 +177,17 @@ $
 #example(subname: [两箱之间的迁移])[
   两个真实箱均无漏失和本底，事例以概率 $r$ 被分到另一箱。此时
   $
-    R=mat(1-r,r;r,1-r), quad
+    R=mat(1-r, r; r, 1-r), quad
     cases(nu_1+nu_2=mu_1+mu_2, nu_1-nu_2=(1-2r)(mu_1-mu_2))
   $
   总数不受影响，反演两箱之差却要除以 $1-2r$。设两个观测箱的计数相互独立，均服从 Poisson 分布。若 $r != 1/2$，则
   $
     "Var"(hat(mu)_1-hat(mu)_2)=(nu_1+nu_2)/(1-2r)^2
   $
-  例如 $r=0.45$ 时，总计数期望为 $10^4$，观测差的标准差为 100，反演后差的标准差达到 1000。若一次涨落使反解的第一箱偏高，第二箱通常就偏低。事实上
+  例如 $r=0.45$ 时，总计数期望为 $10^4$，观测差的标准差为 100，反演后差的标准差达到 1000。若实测 $(n_1,n_2)=(5050,4950)$，反解得 $(hat(mu)_1,hat(mu)_2)=(5500,4500)$。两箱相差 1000，看似很大，实际只偏离等高假设一个标准差。两箱反向涨落的程度可由协方差看出
   $
     "Cov"(hat(mu)_1,hat(mu)_2)
-      = (nu_1+nu_2)/4 (1-1/(1-2r)^2)
+    = (nu_1+nu_2)/4 (1-1/(1-2r)^2)
   $
   当 $r=1/2$ 时，两列完全相同。即使知道精确的观测期望，也只能确定总量。
 ]
@@ -210,12 +213,19 @@ $
 #example(subname: [恢复矩形脉冲])[
   #figure(
     grid(
-      columns: (1fr, auto, 1fr, auto, 1fr), gutter: 0.4em, align: center + horizon,
-      image("pic/chap11/pulse-true.png", width: 100%), [$÷$],
-      image("pic/chap11/pulse-smeared.png", width: 100%), [$=$],
+      columns: (1fr, auto, 1fr, auto, 1fr),
+      gutter: 0.4em,
+      align: center + horizon,
+      image("pic/chap11/pulse-true.png", width: 100%),
+      [$÷$],
+      image("pic/chap11/pulse-smeared.png", width: 100%),
+      [$=$],
       image("pic/chap11/factor.png", width: 100%),
-      image("pic/chap11/pulse-data.png", width: 100%), [$times$],
-      image("pic/chap11/factor.png", width: 100%), [$=$],
+
+      image("pic/chap11/pulse-data.png", width: 100%),
+      [$times$],
+      image("pic/chap11/factor.png", width: 100%),
+      [$=$],
       image("pic/chap11/pulse-corrected.png", width: 100%),
     ),
     caption: [上排用模拟中的真实谱与展宽谱逐箱相除，下排将实测谱逐箱乘以修正因子。],
@@ -225,8 +235,8 @@ $
 
 记 $nu_i^"sig"=nu_i-beta_i=sum_j R_(i j) mu_j$。对于 $nu_i^"sig">0$，偏倚（偏置）为
 $
-  b_i &= E[hat(mu)_i]-mu_i = C_i nu_i^"sig"-mu_i \
-      &= (mu_i^"MC"/nu_i^"MC"-mu_i/nu_i^"sig") nu_i^"sig"
+  b_i & = E[hat(mu)_i]-mu_i = C_i nu_i^"sig"-mu_i \
+      & = (mu_i^"MC"/nu_i^"MC"-mu_i/nu_i^"sig") nu_i^"sig"
 $
 无迁移时 $R_(i j)=epsilon_j delta_(i j)$，于是 $nu_i^"sig"=epsilon_i mu_i$，修正因子就是效率的倒数。存在迁移时，分母依赖周围各箱的谱形。即使效率已知，也不能一般地用 $epsilon_i mu_i$ 代替 $nu_i^"sig"$。当模拟和真实谱只相差整体归一化时，两个比值仍相等。
 
@@ -257,7 +267,7 @@ $
 
 为使拟合的总事例数与观测一致，可以另加约束。记 $n_"tot"=sum_i n_i$，引入 Lagrange 乘子 $lambda$，令
 $
-  phi.alt(bold(mu),lambda)=alpha ell(bold(mu))+S(bold(mu))
+  phi.alt(bold(mu), lambda)=alpha ell(bold(mu))+S(bold(mu))
   +lambda (n_"tot"-sum_i nu_i)
 $
 于是 $(partial phi.alt)/(partial lambda)=0$ 给出
@@ -275,23 +285,28 @@ $
 $
 一阶导数惩罚斜率，二阶导数惩罚斜率的变化。取常用的 $k=2$，等宽分箱下把固定的箱宽和归一化因子吸收到权重中，得到
 $
-  (D bold(mu))_j &= mu_j-2mu_(j+1)+mu_(j+2), quad j=1,dots,M-2, \
-  S(bold(mu)) &= -norm(D bold(mu))^2
-  =-sum_(j=1)^(M-2) (mu_j-2mu_(j+1)+mu_(j+2))^2
+  (D bold(mu))_j & = mu_j-2mu_(j+1)+mu_(j+2), quad j=1,dots,M-2, \
+     S(bold(mu)) & = -norm(D bold(mu))^2
+                   =-sum_(j=1)^(M-2) (mu_j-2mu_(j+1)+mu_(j+2))^2
 $
 直线谱的二阶差分为零，交替升降的谱却受到很强的惩罚。这解释了为什么二阶规则能保留一定斜率。最外两箱没有居中的三点差分，边界处理会影响结果。不等宽分箱时，应先区分箱内计数和单位区间的密度，再按实际间距构造差分。
 
-当 $ell=-chi^2/2+"常数"$ 且 $V$ 固定时，目标函数是 $bold(mu)$ 的二次式。先不加总数和非负约束，令梯度为零，得到
+当 $ell=-chi^2/2+"常数"$ 且 $V$ 固定时，取 $alpha>0$，先不加总数和非负约束。最大化 $Phi$ 等价于最小化
+$
+  1/2 (bold(n)-R bold(mu)-bold(beta))^TT V^(-1)(bold(n)-R bold(mu)-bold(beta))
+  +1/alpha norm(D bold(mu))^2
+$
+第一项惩罚折叠后与数据的差异，第二项惩罚真实谱的弯曲。对 $bold(mu)$ 求导，令梯度为零，得到
 $
   (R^TT V^(-1) R + 2/alpha D^TT D) hat(bold(mu))
   =R^TT V^(-1)(bold(n)-bold(beta))
 $
 设左边括号内的矩阵为 $K$。若它可逆，记 $T=K^(-1)R^TT V^(-1)$，便可直接看见方差和偏倚从哪里来
 $
-  hat(bold(mu)) &= T (bold(n)-bold(beta)), \
-  U &= T V T^TT, quad bold(b)=(T R-I_M)bold(mu)
+  hat(bold(mu)) & = T (bold(n)-bold(beta)), \
+              U & = T V T^TT, quad bold(b)=(T R-I_M)bold(mu)
 $
-其中 $I_M$ 是 $M$ 阶单位阵。若真实谱满足 $D bold(mu)=0$，此处的偏倚为零。若存在窄峰，峰顶会被压低，附近各箱则可能被抬高。即使解对数据完全线性，偏倚依然可以存在。高能物理中常见的实现包括 Blobel 的 RUN 程序和 Höcker 等人的奇异值分解（SVD）解谱法。
+其中 $I_M$ 是 $M$ 阶单位阵。若真实谱满足 $D bold(mu)=0$，此处的偏倚为零。若存在窄峰，峰顶往往会被压低，附近各箱则可能被抬高。即使解对数据完全线性，偏倚依然可以存在。高能物理中常见的实现包括 Blobel 的 RUN 程序和 Höcker 等人的奇异值分解（SVD）解谱法。
 
 === 最大熵规则
 
@@ -334,17 +349,17 @@ $
 $
 $A$ 是 $(M+1) times (M+1)$ 矩阵，$B$ 是 $(M+1) times N$ 矩阵。令 $bold(epsilon)=R^TT bold(1)_N$ 为效率向量，$bold(1)_N$ 的每个分量均为 1。将乘子对应的行列单独写出，
 $
-  A=mat(H,-bold(epsilon);-bold(epsilon)^TT,0),
-  quad B=mat(G;bold(1)_N^TT)
+  A=mat(H, -bold(epsilon); -bold(epsilon)^TT, 0),
+  quad B=mat(G; bold(1)_N^TT)
 $
 其中 $H$ 和 $G$ 分别为对真实谱的二阶导数矩阵和对真实谱、数据的混合导数矩阵。总数约束中 $mu_j$ 前的系数为 $-epsilon_j$，效率为 1 时才简化成 $-1$。若不用总数约束，删去相应的行和列即可。
 
 对独立 Poisson 计数，利用 $(partial nu_i)/(partial mu_j)=R_(i j)$，在 $hat(nu)_i>0$ 时有
 $
-  H_(j l) &= -alpha sum_i (n_i R_(i j) R_(i l))/(hat(nu)_i^2)
-    +(partial^2 S)/(partial mu_j partial mu_l), \
-  G_(j i) &= alpha R_(i j)/hat(nu)_i,
-  quad hat(bold(nu))=R hat(bold(mu))+bold(beta)
+  H_(j l) & = -alpha sum_i (n_i R_(i j) R_(i l))/(hat(nu)_i^2)
+            +(partial^2 S)/(partial mu_j partial mu_l), \
+  G_(j i) & = alpha R_(i j)/hat(nu)_i,
+            quad hat(bold(nu))=R hat(bold(mu))+bold(beta)
 $
 扰动观测计数以后，新的解仍要满足驻点条件。把 $bold(F)=bold(0)$ 展开到一阶得到
 $
@@ -352,9 +367,9 @@ $
 $
 因此，当 $A$ 可逆时，$dif hat(bold(z))=-A^(-1)B dif bold(n)$。只取前 $M$ 个分量，定义灵敏度矩阵 $J$，则
 $
-  J_(j i)&=(partial hat(mu)_j)/(partial n_i)=-(A^(-1)B)_(j i), quad j=1,dots,M, \
+                 J_(j i) & =(partial hat(mu)_j)/(partial n_i)=-(A^(-1)B)_(j i), quad j=1,dots,M, \
   hat(bold(mu))(bold(n)) & approx hat(bold(mu))_"obs"+J(bold(n)-bold(n)_"obs"), \
-  U & approx J V J^TT
+                       U & approx J V J^TT
 $
 乘子的涨落不属于谱的协方差。对独立 Poisson 计数，可用 $hat(nu)_i$ 估计 $V$ 的对角元。若多个箱被约束在零处，微小扰动可能改变哪些约束起作用，此时需用重复模拟检验线性近似。
 
@@ -363,8 +378,8 @@ $
 // 第24–25页。
 定义 $bold(b)=E[bold(h)(bold(n))]-bold(mu)$。若在平均数据附近作一阶近似，$E[bold(n)-bold(nu)]=bold(0)$，故 $bold(b) approx bold(h)(bold(nu))-bold(mu)$。真实谱未知时，暂以 $hat(bold(mu))_"obs"$ 作为真谱，折叠得到 $hat(bold(nu))$，再把这个没有统计涨落的期望谱送进相同的解谱过程。这样得到一个偏倚估计
 $
-  hat(bold(b)) &= bold(h)(hat(bold(nu)))-hat(bold(mu))_"obs" \
-  & approx J(hat(bold(nu))-bold(n)_"obs")
+  hat(bold(b)) & = bold(h)(hat(bold(nu)))-hat(bold(mu))_"obs" \
+               & approx J(hat(bold(nu))-bold(n)_"obs")
 $
 解谱后再折叠，一般无法逐箱重现实测数据。上式把这部分差异沿灵敏度矩阵传回真实空间。对于无约束的精确求逆，$hat(bold(nu))=bold(n)_"obs"$，相应的估计为零。
 
@@ -383,8 +398,8 @@ $
 $
 可以对多个 $alpha$ 值分别解谱，用估计的方差和偏倚构造平均均方误差及其加权形式，选取使相应量最小的 $alpha$
 $
-  hat("MSE") &= 1/M sum_(j=1)^M (hat(U)_(j j)+hat(b)_j^2), \
-  hat("MSE")_"w" &= 1/M sum_(j=1)^M (hat(U)_(j j)+hat(b)_j^2)/hat(mu)_j
+      hat("MSE") & = 1/M sum_(j=1)^M (hat(U)_(j j)+hat(b)_j^2), \
+  hat("MSE")_"w" & = 1/M sum_(j=1)^M (hat(U)_(j j)+hat(b)_j^2)/hat(mu)_j
 $
 普通均方误差更容易受到高计数箱绝对误差的支配。加权式用 Poisson 方差的尺度衡量误差，要求各 $hat(mu)_j>0$，低计数箱的权重需谨慎处理。
 
@@ -433,7 +448,14 @@ $
 $
   E[hat(d)]-d=(w-1)d, quad "Var"(hat(d))=(w^2 v)/a^2
 $
-当 $w=1/2$ 时，方差降为直接反解的四分之一，但估计的峰谷差平均只有真值的一半。选择 $alpha$ 之前，须先明确要测的是总产额还是局部差别。
+当 $w=1/2$ 时，方差降为直接反解的四分之一，但估计的峰谷差平均只有真值的一半。对前面的 $(5050,4950)$，直接反解得到 $1000 plus.minus 1000$，平滑后得到 $500 plus.minus 500$。两者距零都是一个标准差。误差棒变短的同时，想测的差值也被压小了。
+
+若以均方误差衡量对 $d$ 的估计，固定 $w$ 时有
+$
+  "MSE"(hat(d))=(1-w)^2 d^2+w^2 v/a^2, quad
+  w_"opt"=d^2/(d^2+v/a^2)
+$
+第二式由对 $w$ 求导得到。真实两箱等高时，强制等高就没有偏倚。若真实差值远大于直接反解的标准差，最优的 $w$ 接近 1。最优权重恰好依赖未知的 $d$，这也是要用多种可能的真谱做闭合检验的原因。
 
 #example(subname: [从一维谱到二维图像])[
   将真实像素和观测像素各自编号，点扩散函数就给出了响应矩阵的一列。一个理想点源经过仪器后会向邻近像素扩散。最大熵规则不用指定一维的箱顺序，容易推广到二维和更高维，常用于天文图像重建。在适当条件下，对孤立点源也可获得较小的偏倚。
@@ -450,3 +472,9 @@ $
 解谱始终从 $bold(nu)=R bold(mu)+bold(beta)$ 出发。$R$ 的每一列说明一个真实箱在探测器中留下怎样的分布，两列越相似，数据就越难辨别相应的两个真实箱。直接求逆会放大两箱之差的涨落。逐箱修正依赖模拟中的谱形，正规化则把对斜率、曲率或熵的要求写入目标函数。比较方法时，要同时检查统计方差与引入的偏倚。
 
 检验给定理论时，可将它折叠到观测空间。若要让解谱结果可供其他实验使用，还需报告协方差和所加的约束。已知响应使我们能预言任一候选谱的观测结果，能否反推某一细节还取决于响应对它的灵敏度和数据的统计精度。
+
+下一章测量稀有衰变的分支比 $cal(B)$。若有 $N_K$ 个母粒子，且信号的归一化谱形 $p_j$ 已由理论给定，则 $mu_j=N_K cal(B) p_j$。将它代入正向方程，
+$
+  nu_i=N_K cal(B) cal(A)_i+beta_i, quad cal(A)_i=sum_j R_(i j) p_j
+$
+这里 $cal(A)_i$ 表示一个信号事例被选中并落入第 $i$ 个观测区的概率。即使 $R$ 不可逆，只要有非零接受度且本底受到独立约束，仍可用各区的计数联合估计同一个 $cal(B)$。这时最重要的是在看到候选事例之前确定哪些区域要计数，以及如何估计其中的本底。

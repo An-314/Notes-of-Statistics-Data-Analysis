@@ -34,3 +34,5 @@
 #include "chap10.typ"
 
 #include "chap11.typ"
+
+#include "chap12.typ"
