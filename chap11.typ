@@ -45,8 +45,8 @@ $
 #grid(
   columns: (1.32fr, 1fr),
   gutter: 1em,
-  align: center + horizon,
-  [
+  align: left + horizon,
+  [#newpara()
     设真实空间分成 $M$ 个区间 $B_j$，产生的信号总数的期望为 $mu_"tot"$，则
     $
        p_j & = integral_(B_j) f_"true" (y) dif y, \
@@ -55,11 +55,11 @@ $
     若同时估计总量与形状，共有 $M$ 个参数。若只估计概率 $p_j$，归一化条件留下 $M-1$ 个独立的形状参数。
   ],
   figure(
-    image("pic/chap11/bin-integral.png", width: 100%),
+    image("pic/chap11/bin-integral.png", width: 90%),
     caption: [第 $j$ 箱的期望计数来自对该区间积分。],
   ),
 )
-
+#newpara()
 把观测空间分成 $N$ 个区间 $A_i$，记 $n_i$ 为第 $i$ 箱的计数，$nu_i=E[n_i]$ 为其期望，$beta_i$ 为其中的预期本底。各向量均写作列向量。用 $bold(n)_"obs"$ 表示实际取得的整张直方图。
 
 观测分箱取决于仪器的读出方式，真实分箱取决于希望报告的物理量，二者不必相同。即使两边都用等宽能量区间，一个能量接近分界线的事例也可能被重建到邻箱。为追踪这种迁移，先固定它来自哪个真实箱，再记录它最终落到哪个观测箱。
@@ -83,7 +83,7 @@ $
     columns: (0.9fr, 1fr),
     gutter: 0.7em,
     align: center + horizon,
-    image("pic/chap11/double-true.png", width: 100%), image("pic/chap11/double-measured.png", width: 100%),
+    image("pic/chap11/double-true.png", width: 70%), image("pic/chap11/double-measured.png", width: 70%),
   ),
   caption: [左图是真实双峰谱 $bold(mu)$，右图是观测期望 $bold(nu)$ 和一次实验的计数 $bold(n)$。两峰之间的谷被填高，来自相邻箱的事例迁移。两条观测曲线间的差异来自统计涨落。],
 )
@@ -110,10 +110,14 @@ $
 
 // 第7–8页。
 若要检验一个给定的理论谱 $bold(mu)(bold(theta))$，直接把理论预言折叠到观测空间，比较 $bold(nu)(bold(theta))$ 和 $bold(n)_"obs"$ 即可。这样既保留了原始计数的统计模型，也不必先把观测数据反演一遍。
-
+$
+  bold(mu) = bold(mu)(bold(theta)), quad
+  E[bold(n)] = bold(nu) = R bold(mu) + bold(beta)
+$
 对独立的 Poisson 计数，省略与 $bold(mu)$ 无关的项，有
 $
     P(n_i;nu_i) & = (nu_i^(n_i))/(n_i !) e^(-nu_i), \
+    L(bold(mu)) & = product_(i=1)^N P(n_i;nu_i), \
   ell(bold(mu)) & = ln L(bold(mu)) = sum_(i=1)^N (n_i ln nu_i-nu_i)
 $
 若可用多元 Gauss 近似，且计数协方差矩阵 $V$ 已知、固定并可逆，则
@@ -130,7 +134,11 @@ $
 === 无偏性与信息下界
 
 // 第9、11–12页。
-先假设 $N=M$，$R$ 可逆，且 $R$ 和 $bold(beta)$ 已知。独立 Poisson 似然按每个 $nu_i$ 分别最大化，在 $hat(nu)_i=n_i$ 处取最大值，零计数时取边界值零。若允许按线性关系自由反解，就得到
+先假设 $N=M$，$R$ 可逆，且 $R$ 和 $bold(beta)$ 已知。独立 Poisson 似然按每个 $nu_i$ 分别最大化似然
+$
+  ell=sum_i (n_i ln nu_i-nu_i)
+$
+在 $hat(nu)_i=n_i$ 处取最大值，零计数时取边界值零。若允许按线性关系自由反解，就得到
 $
   hat(bold(mu))=R^(-1)(bold(n)-bold(beta))
 $
@@ -151,6 +159,8 @@ $
   I_(j l)=-E[(partial^2 ell)/(partial mu_j partial mu_l)] & =sum_i (R_(i j) R_(i l))/nu_i
 $
 从而 $I=R^TT V^(-1) R$，直接求逆得 $I^(-1)=U$。这里达到 Rao–Cramér–Fréchet 下界的是上述特定模型中的无偏反解。若探测器对某种谱形变化极不敏感，该方向的信息很小，连无偏估计的方差下界也会很大。
+
+为了减小方差，必须引入一些偏置量，我们采取策略：接受小的偏置量(系统误差)以换取大幅减小方差(统计误差)。
 
 #figure(
   image("pic/chap11/inverse.png", width: 67%),
