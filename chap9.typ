@@ -30,15 +30,17 @@ $
 
 === Neyman 构造与反演
 
+经典置信区间的定义如下给出。
+
 // 第5–10页。图中的 alpha,beta 分别表示估计量的高值尾和低值尾。
 对每个候选真值 $theta$，令 $G(u;theta)=P_theta (hat(theta)<=u)$ 为抽样分布的累积分布函数。连续情形中预先分配高值尾概率 $gamma_R$、低值尾概率 $gamma_L$，两尾之和记为 $gamma$。选取分位点 $v(theta)$ 和 $u(theta)$，使
 $
   gamma_L & = P_theta (hat(theta)<=v(theta))
             = integral_(-oo)^(v(theta)) g(z;theta) dif z
-            = G(v(theta);theta), \
+            = G(v(theta);theta) \
   gamma_R & = P_theta (hat(theta)>=u(theta))
             = integral_(u(theta))^oo g(z;theta) dif z
-            = 1-G(u(theta);theta).
+            = 1-G(u(theta);theta)
 $
 每个 $theta$ 对应一个数据接受域 $A(theta)=[v(theta),u(theta)]$，其抽样概率为 $1-gamma$。例如两尾各 $0.05$ 时，接受域留下 $90%$ 的数据概率。
 
@@ -68,18 +70,18 @@ $
 
 若 $u(theta)$ 与 $v(theta)$ 严格递增，可定义两条端点函数
 $
-  a(z)=u^(-1)(z), quad b(z)=v^(-1)(z).
+  a(z)=u^(-1)(z), quad b(z)=v^(-1)(z)
 $
 在反函数存在的范围内，$v(theta)<=hat(theta)<=u(theta)$ 可解为 $a(hat(theta))<=theta<=b(hat(theta))$。高值尾 $hat(theta)>u(theta)$ 对应 $a(hat(theta))>theta$，低值尾 $hat(theta)<v(theta)$ 对应 $b(hat(theta))<theta$。因此高值尾决定*下限*，低值尾决定*上限*。代入所观测到的估计值，解
 $
-  gamma_R & =1-G(hat(theta)_("obs");a), \
+  gamma_R & =1-G(hat(theta)_("obs");a) \
   gamma_L & =G(hat(theta)_("obs");b)
 $
 即可得到端点 $a,b$。若固定观测与非单调的接受带相交，直接使用集合反演仍适用。
 
-#note[
-  判断上限时，试着把候选真值往上调。若测量的分布也随之右移，实际读数就越来越靠近分布的左尾。当“读到这么小或更小”的概率降到 $gamma_L$ 时，便到达参数的上端点。这样看，*数据的左尾给出参数的上限*，方向并没有矛盾。
-]
+// #note[
+//   判断上限时，试着把候选真值往上调。若测量的分布也随之右移，实际读数就越来越靠近分布的左尾。当“读到这么小或更小”的概率降到 $gamma_L$ 时，便到达参数的上端点。这样看，*数据的左尾给出参数的上限*，方向并没有矛盾。
+// ]
 
 #figure(
   grid(
@@ -109,16 +111,16 @@ $
 若 $hat(theta)$ 服从均值为 $theta$、标准差为 $sigma=sigma_(hat(theta))$ 的 Gauss 分布，且 $sigma$ 已知并与 $theta$ 无关，则
 $
   g(z;theta)=1/(sqrt(2 pi) sigma) exp(-(z-theta)^2/(2 sigma^2)),
-  quad G(z;theta)=Phi((z-theta)/sigma).
+  quad G(z;theta)=Phi((z-theta)/sigma)
 $
 $Phi(s)=integral_(-oo)^s exp(-z^2/2)/(sqrt(2 pi)) dif z$ 是标准 Gauss 的累积分布函数。记标准 Gauss 分位点为 $z_p=Phi^(-1)(p)$，可查表或用 ROOT 计算。把观测值记为 $z$，端点方程为
 $
-  1-Phi((z-a)/sigma)=gamma_R, quad Phi((z-b)/sigma)=gamma_L.
+  1-Phi((z-a)/sigma)=gamma_R, quad Phi((z-b)/sigma)=gamma_L
 $
 利用 $Phi^(-1)(p)=-Phi^(-1)(1-p)$，得
 $
   a=hat(theta)_("obs")-sigma z_(1-gamma_R),
-  quad b=hat(theta)_("obs")+sigma z_(1-gamma_L).
+  quad b=hat(theta)_("obs")+sigma z_(1-gamma_L)
 $
 两端各取 $gamma/2$ 时，区间在估计值两侧对称，半宽 $sigma z_(1-gamma/2)$。单边上限的偏移为 $sigma z_(1-gamma)$，与同水平中心区间的半宽不同。
 
@@ -172,27 +174,50 @@ $
 设 $N tilde "Poisson"(nu)$，$P_n (nu)=e^(-nu) nu^n/n!$。将 $N$ 作为均值估计量，观测计数为 $n_("obs")$。分别用两个包含观测的离散尾部确定端点
 $
   gamma_R & = P_a (N>=n_("obs"))
-            =1-sum_(n=0)^(n_("obs")-1) P_n (a), \
+            =1-sum_(n=0)^(n_("obs")-1) P_n (a) \
   gamma_L & = P_b (N<=n_("obs"))
-            =sum_(n=0)^(n_("obs")) P_n (b).
+            =sum_(n=0)^(n_("obs")) P_n (b)
 $
 计数的离散性使接受域的概率随端点跳跃，这种尾部反演保证实际覆盖率至少为 $1-gamma_R-gamma_L$，一般会略高于名义值。$n_("obs")=0$ 时高值尾等于 1，下限方程无解。此时数据没有提供正的下限，区间从物理端点 0 开始。
 
 令 $F_d$ 为自由度 $d$ 的 $chi^2$ 累积分布。利用 $chi^2_(2(m+1))$ 的 Gamma 形式，有
 $
-  sum_(n=0)^m e^(-nu) nu^n/n! = 1-F_(2(m+1)) (2nu).
+  sum_(n=0)^m e^(-nu) nu^n/n! = 1-F_(2(m+1)) (2nu)
 $
-故标准的 Garwood 端点为
+证明如下：自由度为 $2(m+1)$ 时，作变量代换 $t=s/2$ 可得
+$
+  F_(2(m+1))(2nu) & =1/Gamma(m+1) integral_0^nu t^m e^(-t) dif t \
+                  & =1/m! integral_0^nu t^m e^(-t) dif t
+$
+令 $I_m (nu)=integral_0^nu t^m e^(-t) (dif t)/m!$。分部积分得到
+$
+  I_m (nu)=1-e^(-nu) sum_(n=0)^m nu^n/n!
+$
+其中递推式为
+$
+  I_m (nu)=I_(m-1)(nu)-e^(-nu) nu^m/m!, quad I_0(nu)=1-e^(-nu)
+$
+因此 $F_(2(m+1))(2nu)=1-e^(-nu) sum_(n=0)^m nu^n/n!$，移项即得上述尾部恒等式。
+
+其中
+$
+  F_d (s)=P(chi^2_d<=s)=1/Gamma(d/2) integral_0^(s/2) t^(d/2-1) e^(-t) dif t
+$
+有
+$
+  F_(2(m+1)) (2nu) = 1-e^(-nu) sum_(n=0)^m nu^n/n!
+$
+故*标准的 Garwood 端点为*
 $
   a=1/2 F_(2n_("obs"))^(-1)(gamma_R) quad (n_("obs")>=1),
-  quad b=1/2 F_(2(n_("obs")+1))^(-1)(1-gamma_L).
+  quad b=1/2 F_(2(n_("obs")+1))^(-1)(1-gamma_L)
 $
 零计数时，$gamma_L=P_b (N=0)=e^(-b)$，故 $b=-ln gamma_L$。单边95%上限是 $2.996 approx 3$ 个期望事例，90%和99%上限分别约为2.30和4.61。常用端点如下，每列给出相应单尾的限值。
 
 #figure(
   table(
     columns: 7,
-    inset: 4pt,
+    inset: 2pt,
     align: center,
     stroke: none,
     table.hline(),
@@ -226,16 +251,16 @@ $
 #example(subname: [无本底稀有衰变的分支比])[
   对 $K^+ arrow pi^+ nu overline(nu)$，设单事例灵敏度为 $1/(N_("parent") epsilon)=1/(3.93 times 10^9)$。其中 $N_("parent")$ 是母粒子数，$epsilon$ 是信号效率。若分支比为 $cal(B)$，则入选信号的期望数是 $nu=N_("parent") epsilon cal(B)$，故把计数端点乘以单事例灵敏度即可换算成分支比端点。若观察到零个事例，90%上限对应 $nu_("up")=-ln(0.10)=2.30259$，分支比上限为 $5.86 times 10^(-10)$。
 
-  若观察到一个事例，68%中心区间两尾各为0.16。解 $1-e^(-a)=0.16$ 与 $e^(-b)(1+b)=0.16$，得 $[a,b]=[0.17435,3.28852]$。按相同灵敏度换算，分支比的观测估计和非对称统计误差为 $(2.54_(-2.10)^(+5.82)) times 10^(-10)$。
+  若观察到一个事例，68%中心区间两尾各为0.16。解 $1-e^(-a)=0.16$ 与 $e^(-b)(1+b)=0.16$，得 $[a,b]=[0.17435,3.28852]$。按相同灵敏度换算，分支比的观测估计和非对称统计误差为 $(1^(+2.28852)_(-0.82565))/(3.93 times 10^9) = (2.54_(-2.10)^(+5.82)) times 10^(-10)$。
 ]
 
 == 含本底的计数与物理边界
 
 // 第20–25页。
-设信号和本底是两个独立的 Poisson 过程。$nu_s>=0$ 为待估信号期望，$nu_b$ 为已知本底期望，则总计数服从 $"Poisson"(nu_s+nu_b)$。本底的平均值已知，实际混入了多少个本底事例仍是随机的。#footnote[含本底的计数模型见 Yongsheng Zhu，p. 375。]对总均值用前述尾部反演，再把两个端点各减 $nu_b$，最后与物理参数空间 $[0,oo)$ 相交。等价地，直接用
+设信号和本底是两个独立的 Poisson 过程。$nu_s>=0$ 为待估信号期望，$nu_b$ 为已知本底期望，则总计数服从 $"Poisson"(nu_s+nu_b)$。本底的平均值已知，实际混入了多少个本底事例仍是随机的。对总均值用前述尾部反演，再把两个端点各减 $nu_b$，最后与物理参数空间 $[0,oo)$ 相交。等价地，直接用
 $
   gamma_R & =1-sum_(n=0)^(n_("obs")-1)
-            e^(-(a+nu_b))(a+nu_b)^n/n!, \
+            e^(-(a+nu_b))(a+nu_b)^n/n! \
   gamma_L & =sum_(n=0)^(n_("obs"))
             e^(-(b+nu_b))(b+nu_b)^n/n!
 $
@@ -253,13 +278,13 @@ $
 
 连续观测也会遇到同样的边界。取自然单位 $c=1$，粒子的真实质量平方 $m^2=E^2-p^2$ 非负。对于接近光速的粒子，$E$ 与动量大小 $p$ 非常接近，测量误差足以改变两者的大小次序，重建的质量平方就可能为负。设一般物理参数 $theta=x-y>=0$，估计量在边界处服从均值为0、标准差为1的 Gauss 分布。观测到 $hat(theta)_("obs")=-2$，同样低或更低的单尾概率约为2.28%，两侧偏离至少两个标准差的总概率约为 4.55%。可报告带标准误差的未约束估计。若用经典单边公式，95%上限为
 $
-  theta_("up")=hat(theta)_("obs")+sigma z_0.95=-2+1.64485 approx -0.355.
+  theta_("up")=hat(theta)_("obs")+sigma z_0.95=-2+1.64485 approx -0.355
 $
 负上限表示这次向下的涨落已使所有物理上允许的真值在给定水平下被排除。
 
 有一种保守处理先把负估计值改为0，再加上 Gauss 的尾分位点
 $
-  u_("clip")=max(hat(theta)_("obs"), 0)+sigma z_(1-gamma).
+  u_("clip")=max(hat(theta)_("obs"), 0)+sigma z_(1-gamma)
 $
 这条曲线在 $hat(theta)_("obs")=0$ 连续但有折角。在已知 $sigma$ 的 Gauss 模型内，对 $0<gamma<1/2$，若 $0<=theta<=sigma z_(1-gamma)$，用这条规则报告上限时覆盖率为 1。超过该阈值时，覆盖率恢复到 $1-gamma$。所以对应的覆盖率会在真值跨过阈值时跳变。另一个问题来自看过数据后才选择报告单边上限还是双边区间。两套分别校准的规则拼接后，整体覆盖率须重新计算，区间端点也可能随观测跳变。
 
@@ -280,25 +305,25 @@ $
 === 固定观测后，概率分配给谁
 
 // 第26页。
-在 Neyman 构造中，先固定候选 $theta$，对可能出现的*数据*积分。现在反过来，给定已经观测到的 $bold(x)$，希望回答“$theta$ 小于某个上限的概率有多大”。这需要给参数指定先验密度 $pi(theta)$。把第六章的似然 $L(theta;bold(x))$ 乘上先验，再对*参数*归一化，得到
+在 Neyman 构造中，先固定候选 $theta$，对可能出现的*数据*积分。现在反过来，给定已经观测到的 $bold(x)$，希望回答“*$theta$小于某个上限的概率有多大*”。这需要给参数指定先验密度 $pi(theta)$。把第六章的似然 $L(theta;bold(x))$ 乘上先验，再对*参数*归一化，得到
 $
-  p(theta | bold(x)) =
+  p(theta|bold(x)) =
   (L(theta;bold(x)) pi(theta))/
-  (integral_Theta L(t;bold(x)) pi(t) dif t).
+  (integral_Theta L(t;bold(x)) pi(t) dif t)
 $
 假设物理参数空间为 $Theta=[0,oo)$。给定先验与数据，$1-gamma$ 的 Bayes 可信上限 $theta_("up")$ 满足
 $
   integral_0^(theta_("up")) p(t|bold(x)) dif t=1-gamma,
   quad
   (integral_(theta_("up"))^oo L(t;bold(x)) pi(t) dif t)/
-  (integral_0^oo L(t;bold(x)) pi(t) dif t)=gamma.
+  (integral_0^oo L(t;bold(x)) pi(t) dif t)=gamma
 $
 右式便于计算上限。分母是整个物理区的权重，分子是上限以外剩下的权重。
 
 非负参数常有两种不同的尺度选择。*平坦先验*在 $theta>=0$ 上取 $pi(theta) prop 1$，给等长区间相同的权重。若希望所有相同倍数的区间有相同的先验权重，可考虑在 $ln(theta/theta_0)$ 上平坦，$theta_0>0$ 为参考量。这时
 $
   dif ln(theta/theta_0)=(dif theta)/theta,
-  quad pi(theta) prop 1/theta quad (theta>0).
+  quad pi(theta) prop 1/theta quad (theta>0)
 $
 于是 $[c,2c]$ 与 $[2c,4c]$ 的权重相同。两种先验在负半轴上均取零。
 
@@ -312,17 +337,17 @@ $
 设 $z=hat(theta)_("obs")$，测量标准差为已知的 $sigma$。固定读数后，似然关于 $theta$ 是以 $z$ 为中心的 Gauss 曲线。取非负半轴上的平坦先验，只保留 $theta>=0$ 的部分。记 $phi$、$Phi$ 分别为标准 Gauss 密度和累积分布函数，$overline(Phi)=1-Phi$，则
 $
   integral_0^oo 1/sigma phi((t-z)/sigma) dif t
-  =overline(Phi)(-z/sigma)=Phi(z/sigma).
+  =overline(Phi)(-z/sigma)=Phi(z/sigma)
 $
 所以后验密度和右尾条件为
 $
-  p(theta | z) & = (phi((theta-z)/sigma))/(sigma Phi(z/sigma)), quad theta>=0, \
-         gamma & = (overline(Phi) ((theta_("up")-z)/sigma))/
-                 (overline(Phi) (-z/sigma)).
+  p(theta|z) & = (phi((theta-z)/sigma))/(sigma Phi(z/sigma)), quad theta>=0, \
+       gamma & = (overline(Phi) ((theta_("up")-z)/sigma))/
+               (overline(Phi) (-z/sigma))
 $
 特别地，$z=-2$、$sigma=1$ 时，原来那条曲线在物理区域内只剩 $overline(Phi)(2) approx 0.02275$ 的面积。要求这部分面积的 $5%$ 落在上限以外，解得
 $
-  theta_("up")=-2+Phi^(-1)(1-0.05 overline(Phi)(2)) approx 1.052.
+  theta_("up")=-2+Phi^(-1)(1-0.05 overline(Phi)(2)) approx 1.052
 $
 同一读数的经典 95% 上限落在物理区外，先把负读数改成零的规则则给出 $1.645$。这里的 $1.052$ 取决于选择的先验及物理边界。
 
@@ -336,24 +361,28 @@ $
 // 第28–30页。
 用同样的计数模型 $N tilde "Poisson"(nu_s+nu_b)$，给定实际观测 $m=n_("obs")$ 后，似然为
 $
-  L(nu_s;m)=(nu_s+nu_b)^m e^(-(nu_s+nu_b))/(m!).
+  L(nu_s;m)=(nu_s+nu_b)^m e^(-(nu_s+nu_b))/(m!)
 $
 取 $nu_s>=0$ 上的平坦先验，则 $p(nu_s|m)=(L(nu_s;m))/(integral_0^oo L(v;m) dif v)$，其中分母为似然在整个物理区的积分。记信号的上限为 $s_("up")$。把积分变量换成总均值 $lambda=nu_s+nu_b$，得
 $
   gamma =
   (integral_(nu_b+s_("up"))^oo lambda^m e^(-lambda) dif lambda)/
-  (integral_(nu_b)^oo lambda^m e^(-lambda) dif lambda).
+  (integral_(nu_b)^oo lambda^m e^(-lambda) dif lambda)
 $
 分部积分一次便可把幂次降低一阶。由 $I_0 (x)=e^(-x)$ 和
 $
   I_m (x)=integral_x^oo lambda^m e^(-lambda) dif lambda
   =x^m e^(-x)+m I_(m-1)(x) quad (m>=1)
 $
-得到 $I_m (x)=m! e^(-x) sum_(j=0)^m x^j/(j!)$。因此
+得到
+$
+  I_m (x)=m! e^(-x) sum_(j=0)^m x^j/(j!) = P_(x) (N<=m) m!
+$
+因此
 $
   gamma & = (P_(nu_b+s_("up")) (N<=m))/(P_(nu_b) (N<=m)) \
         & = e^(-s_("up"))
-          (sum_(j=0)^m (nu_b+s_("up"))^j/(j!))/(sum_(j=0)^m nu_b^j/(j!)).
+          (sum_(j=0)^m (nu_b+s_("up"))^j/(j!))/(sum_(j=0)^m nu_b^j/(j!))
 $
 随 $s_("up")$ 从零增加到无穷大，分子积分严格递减到零，分母为正常数，比值从 1 降到 0。因此 $0<gamma<1$ 时有唯一正解，可用二分法求得。
 
@@ -377,13 +406,13 @@ Neyman 构造需要为每个候选参数选择一个接受域。Feldman–Cousin
 
 以本底 $nu_b$ 已知的 Poisson 计数为例。对于某个可能的整数观测 $n$，物理区间上的最佳信号期望是
 $
-  nu_("best")(n)=max(0, n-nu_b).
+  nu_("best")(n)=max(0, n-nu_b)
 $
 在候选 $nu_s$ 下，用该观测的概率与最佳值处的概率之比作为排序统计量
 $
   R(n;nu_s)=(P_(nu_s+nu_b) (N=n))/(P_(nu_("best") (n)+nu_b) (N=n))
   =((nu_s+nu_b)/(nu_("best")(n)+nu_b))^n
-  exp(nu_("best")(n)-nu_s).
+  exp(nu_("best")(n)-nu_s)
 $
 遇到零均值与零计数，直接用概率的原定义取比。分母对每个 $n$ 都重新拟合一次。例如在本底为 3 时，零事例对任何物理信号都很罕见。此时要看的是候选信号与能最好解释零事例的信号相比，概率下降了多少。
 
@@ -445,21 +474,21 @@ $
 $
   w_b (b')=
   (exp(-(b'-nu_b)^2/(2 sigma_b^2)))/
-  (sqrt(2 pi) sigma_b Phi(nu_b/sigma_b)), quad b'>=0.
+  (sqrt(2 pi) sigma_b Phi(nu_b/sigma_b)), quad b'>=0
 $
 以此加权各 Poisson 模型，所得混合计数概率为
 $
-  q_n (nu_s)=integral_0^oo P_(nu_s+b') (N=n) w_b (b') dif b'.
+  q_n (nu_s)=integral_0^oo P_(nu_s+b') (N=n) w_b (b') dif b'
 $
 若信号效率也有不确定度，把 $nu_s$ 解释为按名义效率得到的信号期望，并用 $eta$ 表示真实效率与名义效率之比。若效率与本底的权重独立，且效率的权重 $w_e$ 在其允许范围 $D_e$ 上归一化，则
 $
   q_n (nu_s)=integral_0^oo integral_(D_e)
-  P_(eta nu_s+b') (N=n) w_b (b') w_e (eta) dif eta dif b'.
+  P_(eta nu_s+b') (N=n) w_b (b') w_e (eta) dif eta dif b'
 $
 $w_e$ 可取以1为中心的截断 Gauss。若直接使用绝对效率，则其物理范围为 $[0,1]$。效率比的上界应由名义效率换算。有关联时使用归一化的联合权重。要看出这种加权对计数的影响，令 $Lambda=eta nu_s+b'$。给定 $Lambda$ 后，Poisson 计数的条件期望和条件方差都等于 $Lambda$。利用全方差公式，
 $
   "Var"(N) & = E["Var"(N|Lambda)] + "Var"(E[N|Lambda]) \
-           & = E[Lambda] + "Var"(Lambda).
+           & = E[Lambda] + "Var"(Lambda)
 $
 第一项来自给定计数率下的 Poisson 涨落。第二项来自计数率本身的不确定度，在权重独立时为 $nu_s^2 "Var"(eta)+"Var"(b')$。例如信号接近零时，效率不确定度对计数方差的贡献也趋于零，本底不确定度却仍然存在。
 
@@ -471,16 +500,26 @@ $
 对单参数，若对数似然在最佳值附近可写为二次型，
 $
   ell(theta) = ell_("max")
-  -(theta-hat(theta)_("obs"))^2/(2 hat(sigma)_(hat(theta))^2),
+  -(theta-hat(theta)_("obs"))^2/(2 hat(sigma)_(hat(theta))^2)
 $
 则在最佳值两侧各偏离 $z_(1-gamma/2)$ 个曲率标准差，对数似然下降 $z_(1-gamma/2)^2/2$。更一般地，定义
 $
-  q(theta)=2[ell_("max")-ell(theta)].
+  q(theta)=2[ell_("max")-ell(theta)]
 $
-在模型可辨识、真参数在内部等正则条件下，样本量足够大时，Wilks 定理给出 $q(theta)$ 的近似 $chi_1^2$ 分布。以 $q(theta)<=z_(1-gamma/2)^2$ 取区域，允许因似然偏斜出现不对称端点。对协方差固定的 Gauss 误差，最小二乘满足 $ell="const"-chi^2/2$，相同规则对应 $chi^2(theta)-chi_("min")^2<=z_(1-gamma/2)^2$。有干扰参数 $bold(eta)$ 时，对每个候选 $theta$ 都重新寻找最能解释数据的 $bold(eta)$，得到剖面对数似然
+在模型可辨识、真参数在内部等正则条件下，样本量足够大时，Wilks 定理给出 $q(theta)$ 的近似 $chi_1^2$ 分布。以 $q(theta)<=z_(1-gamma/2)^2$ 取区域，允许因似然偏斜出现不对称端点。
+
+对协方差固定的 Gauss 误差，最小二乘满足
+$
+  ell="const"-chi^2/2
+$
+相同规则对应
+$
+  chi^2(theta)-chi_("min")^2<=z_(1-gamma/2)^2
+$
+有干扰参数 $bold(eta)$ 时，对每个候选 $theta$ 都重新寻找最能解释数据的 $bold(eta)$，得到剖面对数似然
 $
   ell_("p")(theta)=max_(bold(eta)) ell(theta, bold(eta)),
-  quad q(theta)=2[ell_("max")-ell_("p")(theta)].
+  quad q(theta)=2[ell_("max")-ell_("p")(theta)]
 $
 固定干扰参数会忽略它与 $theta$ 的相关性，得到的区间可能偏窄。
 
@@ -498,12 +537,12 @@ $68.27%$ 的单参数区间取 $Delta ell=1/2$ 或 $Delta chi^2=1$，其中 $Del
 #example(subname: [指数寿命的两个区间])[
   为看清图中的不对称性，设完整记录了 $n=5$ 次独立衰变，样本均值 $t_0=0.85$。由第六章的指数似然，
   $
-    q(tau)=2n [ln(tau/t_0)+t_0/tau-1].
+    q(tau)=2n [ln(tau/t_0)+t_0/tau-1]
   $
   数值解 $q(tau)=1$，得 $[0.561,1.378]$。若改用精确的抽样分布，第十章将证明 $2n overline(T)/tau$ 服从 $chi^2_(2n)$ 分布。两个尾部各取 $1-Phi(1)$，反演得
   $
     [ (2 n t_0)/(F_(2n)^(-1)(Phi(1))), (2 n t_0)/(F_(2n)^(-1)(1-Phi(1))) ]
-    approx [0.593,1.496].
+    approx [0.593,1.496]
   $
   前者取同一条似然曲线上等高的两点，后者要求两种漏掉真值的概率相同。有限样本下，这两个条件通常会给出不同的端点。
 ]
@@ -516,16 +555,16 @@ $68.27%$ 的单参数区间取 $Delta ell=1/2$ 或 $Delta chi^2=1$，其中 $Del
 设有 $d$ 个待估参数，$hat(bold(theta))$ 的抽样分布是多元 Gauss，中心为真值 $bold(theta)$，协方差为已知且正定的 $U$。密度可以写成
 $
   g(bold(u);bold(theta)) =
-  1/((2 pi)^(d/2) sqrt(det U)) exp(-Q(bold(u),bold(theta))/2),
+  1/((2 pi)^(d/2) sqrt(det U)) exp(-Q(bold(u),bold(theta))/2)
 $
 $
   Q(bold(u),bold(theta))
-  =(bold(u)-bold(theta))^T U^(-1) (bold(u)-bold(theta)).
+  =(bold(u)-bold(theta))^TT U^(-1) (bold(u)-bold(theta))
 $
 这里 $U$ 是协方差矩阵，$U^(-1)$ 是精度矩阵。沿着 $U$ 的第 $i$ 个主轴，若特征值为 $lambda_i$，则同一 $Q$ 的椭球半轴长为 $sqrt(Q lambda_i)$。误差大的方向允许更大的偏移。因为用 $U^(-1/2)$ 变换后分量成为独立标准 Gauss，$Q(hat(bold(theta)),bold(theta))$ 服从 $chi_d^2$。令 $f_d$ 为其密度，分位点 $Q_gamma$ 满足
 $
   P_(bold(theta))(Q(hat(bold(theta)),bold(theta))<=Q_gamma)
-  =integral_0^(Q_gamma) f_d (z) dif z=1-gamma.
+  =integral_0^(Q_gamma) f_d (z) dif z=1-gamma
 $
 观察到 $hat(bold(theta))_("obs")$ 后，取 $Q(hat(bold(theta))_("obs"),bold(theta))<=Q_gamma$ 的参数集合。原分布在估计量空间以真值为中心，反演后的置信域在参数空间以实际估计值为中心。若只有局部 Gauss 近似，在正则情形下可用相应的似然比联合区域，阈值自由度取同时限制的参数个数。
 
@@ -569,7 +608,7 @@ $
 
 二维的差别可以直接算出来。把坐标沿主轴旋转并除以各自的标准差后，$Q=r^2$，联合密度只依赖半径 $r$。半径相差 $dif r$ 的圆环面积为 $2pi r dif r$，因此
 $
-  P(Q<=q)=integral_0^(sqrt(q)) 1/(2pi) e^(-r^2/2) 2pi r dif r=1-e^(-q/2).
+  P(Q<=q)=integral_0^(sqrt(q)) 1/(2pi) e^(-r^2/2) 2pi r dif r=1-e^(-q/2)
 $
 多出一个可以涨落的方向，同样半径包围的概率便改变了。
 
@@ -590,7 +629,7 @@ $
 同时拟合 $sin^2(2 theta)$ 与 $Delta m^2$ 时，有 $0<=sin^2(2 theta)<=1$ 的边界，且振荡相位随质量平方差周期变化。在振幅趋零时，不同质量平方差的模型甚至难以区分。此时可对每个参数点生成模拟实验，用约束最佳拟合的似然比定接受域，再反演出区域。该点的阈值由模拟分位点给出。#footnote[中微子例见 Gary J. Feldman、Robert D. Cousins，#link("https://arxiv.org/abs/physics/9711021")[Phys. Rev. D 57, 3873 (1998)]。]
 
 #figure(
-  image("pic/chap9/oscillation-region.png", width: 45%),
+  image("pic/chap9/oscillation-region.png", width: 41%),
   caption: [两味振荡玩具模型的90%联合区间。横轴为混合振幅 $sin^2(2 theta)$，纵轴为 $Delta m^2$。边界与非线性使轮廓明显偏离二次型椭圆。],
 )
 

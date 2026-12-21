@@ -2,7 +2,6 @@
 
 // 对照资料：第10讲-特征函数，共19页。
 #pagebreak(weak: true)
-#show heading: it => block(sticky: true, it)
 
 = 特征函数
 
@@ -75,9 +74,9 @@ $
   若各变量有密度 $f_j$，独立性使联合密度分解为乘积。又因指数中的和可拆成指数函数的积，
   $
     phi_Z (k) & =integral dots integral
-      exp(i k sum_(j=1)^n x_j) product_(j=1)^n f_j (x_j) dif x_1 dots dif x_n \
-    & =product_(j=1)^n (integral_(-oo)^oo e^(i k x_j) f_j (x_j) dif x_j)
-      =product_(j=1)^n phi_(X_j)(k)
+                exp(i k sum_(j=1)^n x_j) product_(j=1)^n f_j (x_j) dif x_1 dots dif x_n \
+              & =product_(j=1)^n (integral_(-oo)^oo e^(i k x_j) f_j (x_j) dif x_j)
+                =product_(j=1)^n phi_(X_j)(k)
   $
   直接对 $product_j e^(i k X_j)$ 取期望并利用独立性，可将结论推广到任意分布。
 ]
@@ -101,7 +100,7 @@ $
 记 $f_theta^(ast n)$ 为 $f_theta$ 的 $n$ 重卷积。从 $S_n$ 到 $overline(X)$ 还需变换密度的自变量，因此
 $
   g_n (u;theta) & =n f_theta^(ast n)(n u) \
-               & =1/(2 pi) integral_(-oo)^oo e^(-i k u) [phi_X (k/n)]^n dif k
+                & =1/(2 pi) integral_(-oo)^oo e^(-i k u) [phi_X (k/n)]^n dif k
 $
 第二行在反演公式适用时成立。第一行的因子 $n$ 来自 $dif (n u)=n dif u$，保证总概率仍为 1。对任意有限的 $n$，第一行都给出了样本平均的精确密度。
 
@@ -133,15 +132,15 @@ $
 于是
 $
   phi_X (k) & =e^(i mu k-(sigma^2 k^2)/2)
-  integral_(-oo)^oo 1/sqrt(2 pi sigma^2)
-  exp(- (x-mu-i sigma^2 k)^2/(2 sigma^2)) dif x \
-  & =exp(i mu k-1/2 sigma^2 k^2)
+              integral_(-oo)^oo 1/sqrt(2 pi sigma^2)
+              exp(- (x-mu-i sigma^2 k)^2/(2 sigma^2)) dif x \
+            & =exp(i mu k-1/2 sigma^2 k^2)
 $
 配方后的积分路径相对实轴平移了一个纯虚常数。被积函数在整个复平面解析，固定 $k$ 时，连接两条路径的竖边积分随实部趋于正负无穷而消失，故可把路径移回实轴。余下的积分就是归一化的 Gauss 积分。
 
 对上式求导可直接核对均值和方差
 $
-  phi'_X (k) & =(i mu-sigma^2 k) phi_X (k), \
+   phi'_X (k) & =(i mu-sigma^2 k) phi_X (k), \
   phi''_X (k) & =[(i mu-sigma^2 k)^2-sigma^2] phi_X (k)
 $
 故 $-i phi'_X (0)=mu$，$-phi''_X (0)=mu^2+sigma^2$，减去均值的平方得到 $sigma^2$。
@@ -149,8 +148,8 @@ $
 #example(subname: [两个独立 Gauss 量的和])[
   设 $X,Y$ 分别具有均值 $mu_X,mu_Y$ 和方差 $sigma_X^2,sigma_Y^2$。若二者独立且均服从 Gauss 分布，令 $Z=X+Y$，则
   $
-    phi_Z (k)&=phi_X (k) phi_Y (k) \
-            &=exp(i(mu_X+mu_Y)k-1/2 (sigma_X^2+sigma_Y^2) k^2)
+    phi_Z (k) & =phi_X (k) phi_Y (k) \
+              & =exp(i(mu_X+mu_Y)k-1/2 (sigma_X^2+sigma_Y^2) k^2)
   $
   因此 $Z$ 也服从 Gauss 分布，均值相加，方差相加。若 $Y$ 是独立的零均值读出误差，则峰中心不动，宽度从 $sigma_X$ 增至 $sqrt(sigma_X^2+sigma_Y^2)$。若两项相关，方差还须加 $2"Cov"(X,Y)$，仅知两个边缘分布为 Gauss 也不能确定和的形状。
 ]
@@ -161,8 +160,8 @@ $
 设 $N$ 服从均值为 $nu$ 的 Poisson 分布。按可能的计数值求和，利用指数函数的幂级数，
 $
   phi_N (k) & =sum_(m=0)^oo e^(i k m) e^(-nu) nu^m/(m!)
-    =e^(-nu) sum_(m=0)^oo (nu e^(i k))^m/(m!) \
-   & =exp[nu(e^(i k)-1)]
+              =e^(-nu) sum_(m=0)^oo (nu e^(i k))^m/(m!) \
+            & =exp[nu(e^(i k)-1)]
 $
 两个独立的 Poisson 计数相加仍是 Poisson 计数，因为相乘时指数中的 $nu$ 直接相加。这解释了第九章中独立信号和本底的总计数模型。
 
@@ -185,11 +184,13 @@ $
   set text(size: 11pt)
   table(
     columns: (0.82fr, 2.38fr, 1.6fr),
-    align: horizon + center, inset: (x: 3pt, y: 6pt), stroke: none,
+    align: horizon + center,
+    inset: (x: 3pt, y: 6pt),
+    stroke: none,
     table.hline(),
     table.header([分布], [概率质量或密度], [特征函数 $phi(k)$]),
     table.hline(stroke: 0.4pt),
-    [二项], [$binom(M,m) p^m (1-p)^(M-m)$], [$[1+p(e^(i k)-1)]^M$],
+    [二项], [$binom(M, m) p^m (1-p)^(M-m)$], [$[1+p(e^(i k)-1)]^M$],
     [Poisson], [$e^(-nu) nu^m/(m!)$], [$exp[nu(e^(i k)-1)]$],
     [均匀], [$1/(beta-alpha), quad alpha<=x<=beta$], [$(e^(i beta k)-e^(i alpha k))/(i k(beta-alpha))$],
     [指数], [$xi^(-1)e^(-x/xi), quad x>=0$], [$1/(1-i k xi)$],
@@ -224,11 +225,10 @@ $
 
 先看各阶矩在乘积中的作用。若可逐项取期望并且级数收敛到原特征函数，在原点附近有
 $
-  phi_(Y_(n j))(k)
-  &=sum_(m=0)^oo (phi_(Y_(n j))^((m))(0))/(m!) k^m
-   =sum_(m=0)^oo (i k)^m/(m!) E[Y_(n j)^m] \
-  &=1-(sigma^2 k^2)/(2n)
-    - (i k^3)/(3! n^(3\/2)) E[(X_j-mu_j)^3]+dots
+  phi_(Y_(n j))(k) & =sum_(m=0)^oo (phi_(Y_(n j))^((m))(0))/(m!) k^m
+                     =sum_(m=0)^oo (i k)^m/(m!) E[Y_(n j)^m] \
+                   & =1-(sigma^2 k^2)/(2n)
+                     - (i k^3)/(3! n^(3\/2)) E[(X_j-mu_j)^3]+dots
 $
 独立性给出 $phi_(Z_n)(k)=product_(j=1)^n phi_(Y_(n j))(k)$。一次项因减去均值而消失。每个二次项为 $1/n$ 量级，累积 $n$ 次仍留下有限贡献。若三阶绝对中心矩有统一上界，二次项以后的余项在每个因子中至多为 $O(n^(-3\/2))$，总影响至多为 $1/sqrt(n)$ 量级。
 
@@ -249,9 +249,9 @@ $
   $
   固定 $k$，令 $t=k/sqrt(n)$，独立求和给出
   $
-    phi_(Z_n)(k)&=[phi_W (k/sqrt(n))]^n \
-      &=[1-(sigma^2 k^2)/(2n)+o(1/n)]^n
-      arrow e^(-(sigma^2 k^2)/2)
+    phi_(Z_n)(k) & =[phi_W (k/sqrt(n))]^n \
+                 & =[1-(sigma^2 k^2)/(2n)+o(1/n)]^n
+                   arrow e^(-(sigma^2 k^2)/2)
   $
   这里 $o(1/n)$ 乘以 $n$ 后趋于零。极限为零均值、方差 $sigma^2$ 的 Gauss 特征函数，由 Lévy 连续性定理得到结论。
 ]
@@ -333,15 +333,15 @@ $
 // 第18页。
 把实际测得的平均寿命记为 $u_0=hat(xi)_("obs")$。沿用第九章的记号，预先指定高值尾概率 $gamma_R$ 和低值尾概率 $gamma_L$。对候选平均寿命 $a,b$ 分别要求
 $
-  gamma_R &= P_a (hat(xi)>=u_0)=integral_(u_0)^oo g_n (u;a) dif u, \
-  gamma_L &= P_b (hat(xi)<=u_0)=integral_0^(u_0) g_n (u;b) dif u
+  gamma_R & = P_a (hat(xi)>=u_0)=integral_(u_0)^oo g_n (u;a) dif u, \
+  gamma_L & = P_b (hat(xi)<=u_0)=integral_0^(u_0) g_n (u;b) dif u
 $
 若真寿命很短，测到 $u_0$ 这么大的平均值就很少见，所以高值尾确定下限 $a$。反过来，真寿命很长时低值尾确定上限 $b$。
 
 求解的关键是消掉未知的尺度。把 $hat(xi)$ 除以真寿命 $xi$，再乘上 $2n$，令 $W=(2n hat(xi))/xi$。在 $g_n$ 中代入 $u=(xi w)/(2n)$，得到
 $
   f_W (w)=xi/(2n) g_n ((xi w)/(2n);xi)
-    =w^(n-1)/(2^n Gamma(n)) e^(-w/2), quad w>0
+  =w^(n-1)/(2^n Gamma(n)) e^(-w/2), quad w>0
 $
 这正是自由度为 $2n$ 的 $chi^2$ 密度。$W$ 同时含有观测量和未知参数，其分布却与 $xi$ 无关，这样的量称为*枢轴量*。沿用第九章的 $F_d$，记 $q_r=F_(2n)^(-1)(r)$，则
 $
